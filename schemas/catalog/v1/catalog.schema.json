@@ -1,0 +1,195 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://werkstoffkompass.invalid/schemas/catalog/v1/catalog.schema.json",
+  "title": "Werkstoffkompass catalog v1",
+  "description": "Language-neutral materials catalog (contract, ADR-0002). Translatable texts (group and element names) are NOT part of the catalog.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "catalogVersion", "groups", "sources", "materials"],
+  "properties": {
+    "schemaVersion": {
+      "description": "Semantic version of the schema; the major version must be 1.",
+      "type": "string",
+      "pattern": "^1\\.\\d+\\.\\d+$"
+    },
+    "catalogVersion": {
+      "description": "Date of the data revision (YYYY-MM-DD).",
+      "type": "string",
+      "format": "date"
+    },
+    "groups": {
+      "description": "Material groups with display order. Group ids are unique and referenced by materials[].group.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/group" }
+    },
+    "sources": {
+      "description": "Sources of the data; referenced by materials[].sourceId.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/source" }
+    },
+    "materials": {
+      "description": "Materials of the catalog. May be empty.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/material" }
+    }
+  },
+  "$defs": {
+    "group": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "order"],
+      "properties": {
+        "id": {
+          "description": "Stable group id, also used as translation key group.<id>.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "order": {
+          "description": "Display order of the group (unique, ascending).",
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "publisher", "url", "license", "accessed"],
+      "properties": {
+        "id": { "description": "Stable source id.", "type": "string", "minLength": 1 },
+        "title": {
+          "description": "Title of the source document.",
+          "type": "string",
+          "minLength": 1
+        },
+        "publisher": {
+          "description": "Publisher or manufacturer.",
+          "type": "string",
+          "minLength": 1
+        },
+        "url": { "description": "Public URL of the source.", "type": "string", "format": "uri" },
+        "license": {
+          "description": "Usage basis of the data taken from the source (e.g. publicly available data sheet, facts only).",
+          "type": "string",
+          "minLength": 1
+        },
+        "accessed": {
+          "description": "Date the source was accessed (YYYY-MM-DD).",
+          "type": "string",
+          "format": "date"
+        }
+      }
+    },
+    "designation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["system", "value"],
+      "properties": {
+        "system": {
+          "description": "Designation system, e.g. AISI.",
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {
+          "description": "Designation in that system, e.g. 304.",
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "percent": {
+      "description": "Content in mass percent.",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "element": {
+      "description": "Element symbol, also used as translation key element.<symbol>.",
+      "type": "string",
+      "pattern": "^[A-Z][a-z]?$"
+    },
+    "compositionEntry": {
+      "description": "Content of one element in one of three forms: range or limit (min and/or max), fixed value, or balance (remainder).",
+      "oneOf": [
+        {
+          "description": "Range or limit: at least one of min and max (minProperties 2 = element plus min and/or max).",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["element"],
+          "properties": {
+            "element": { "$ref": "#/$defs/element" },
+            "min": { "$ref": "#/$defs/percent" },
+            "max": { "$ref": "#/$defs/percent" }
+          },
+          "minProperties": 2
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["element", "value"],
+          "properties": {
+            "element": { "$ref": "#/$defs/element" },
+            "value": { "$ref": "#/$defs/percent" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["element", "balance"],
+          "properties": {
+            "element": { "$ref": "#/$defs/element" },
+            "balance": { "const": true }
+          }
+        }
+      ]
+    },
+    "material": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "number", "name", "group", "standard", "composition", "sourceId"],
+      "properties": {
+        "id": {
+          "description": "Stable, URL-safe id, e.g. 1.4301 or en-aw-6082.",
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9.-]*$"
+        },
+        "number": {
+          "description": "Material number; for aluminium the EN AW number (e.g. EN AW-6082).",
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "description": "Short name, e.g. X5CrNi18-10.",
+          "type": "string",
+          "minLength": 1
+        },
+        "group": {
+          "description": "Reference to groups[].id.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "standard": {
+          "description": "Standard, e.g. EN 10088-2.",
+          "type": "string",
+          "minLength": 1
+        },
+        "designations": {
+          "description": "Optional comparison designations (e.g. AISI 304).",
+          "type": "array",
+          "items": { "$ref": "#/$defs/designation" }
+        },
+        "composition": {
+          "description": "Alloying elements; array order is the display order.",
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/compositionEntry" }
+        },
+        "sourceId": {
+          "description": "Reference to sources[].id.",
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

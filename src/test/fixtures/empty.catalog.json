@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "1.0.0",
+  "catalogVersion": "2026-01-01",
+  "groups": [
+    { "id": "steel", "order": 1 },
+    { "id": "stainless-steel", "order": 2 },
+    { "id": "aluminium", "order": 3 }
+  ],
+  "sources": [],
+  "materials": []
+}

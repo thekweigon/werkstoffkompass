@@ -1,0 +1,10 @@
+{
+  "name": "werkstoffkompass-deploy",
+  "private": true,
+  "description": "Delivery tooling only (ADR-0010): Wrangler for Cloudflare Pages direct upload. Installed in the deploy job only.",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "dependencies": {
+    "wrangler": "4.173.1"
+  }
+}

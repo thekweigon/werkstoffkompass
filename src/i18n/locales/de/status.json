@@ -1,0 +1,20 @@
+{
+  "loading": "Katalog wird geladen …",
+  "error": {
+    "title": "Der Katalog konnte nicht geladen werden.",
+    "network": "Bitte die Verbindung prüfen und es erneut versuchen.",
+    "http": "Der Server meldet einen Fehler. Bitte später erneut versuchen.",
+    "timeout": "Das Laden dauert zu lange. Bitte die Verbindung prüfen und es erneut versuchen.",
+    "format": "Die Katalogdaten sind fehlerhaft oder haben ein unbekanntes Format.",
+    "retry": "Erneut versuchen"
+  },
+  "empty": {
+    "title": "Katalog ist leer",
+    "hint": "Es sind noch keine Werkstoffe hinterlegt."
+  },
+  "auth": {
+    "title": "Anmeldung nötig",
+    "hint": "Bitte anmelden, um den Katalog zu laden.",
+    "action": "Anmelden"
+  }
+}

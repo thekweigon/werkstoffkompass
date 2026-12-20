@@ -1,0 +1,10 @@
+{
+  "heading": "Entsprechungen in anderen Normen",
+  "note": "Näherung ohne Gewähr, keine Gleichwertigkeitsaussage.",
+  "sameDesignation": {
+    "heading": "Weitere Werkstoffe mit der Bezeichnung {system} {value}"
+  },
+  "link": {
+    "label": "{number} {name}"
+  }
+}

@@ -1,0 +1,60 @@
+/*
+ * Design tokens (ADR-0007). The only place for colors and fonts (guard G10).
+ * Light values live in @theme, dark values override them per system setting.
+ * Contrast ratios (WCAG 2.x) light / dark; text >= 4.5:1, borders and focus >= 3:1.
+ * Verified by theme.test.ts (US-001/AK-10, NFR-03); the exact values are printed there.
+ *   label            on bg / surface : 18.8 / 21.0  (light)   21.0 / 17.0 (dark)
+ *   label-secondary  on bg / surface :  6.6 /  7.4  (light)    9.5 /  7.7 (dark)
+ *   accent           on bg / surface :  5.8 /  6.5  (light)    8.0 /  6.5 (dark)
+ *   accent-contrast  on accent       :  6.5         (light)    8.0        (dark)
+ *   danger           on bg / surface :  5.6 /  6.2  (light)    7.6 /  6.1 (dark)
+ *   focus = accent (same values, required >= 3:1)
+ */
+@theme {
+  /* Remove the default Tailwind palette and font stacks: only semantic tokens exist. */
+  --color-*: initial;
+  --font-*: initial;
+
+  --color-bg: #f2f2f7;
+  --color-surface: #ffffff;
+  --color-label: #000000;
+  --color-label-secondary: #55555c;
+  --color-separator: #c6c6c8;
+  --color-accent: #0055d4;
+  --color-accent-contrast: #ffffff;
+  --color-danger: #c4001a;
+  --color-focus: #0055d4;
+
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+
+  /* Type scale in rem so it follows the user's text size; body = 17 px like iOS. */
+  --text-caption: 0.75rem;
+  --text-footnote: 0.8125rem;
+  --text-body: 1.0625rem;
+  --text-headline: 1.0625rem;
+  --text-title: 1.375rem;
+  --text-large-title: 2.125rem;
+
+  /* Minimum size of touch targets (NFR-07). */
+  --spacing-tap: 44px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #000000;
+    --color-surface: #1c1c1e;
+    --color-label: #ffffff;
+    --color-label-secondary: #aeaeb4;
+    --color-separator: #38383a;
+    --color-accent: #4da3ff;
+    --color-accent-contrast: #000000;
+    --color-danger: #ff6b6b;
+    --color-focus: #4da3ff;
+  }
+}
+
+:root {
+  color-scheme: light dark;
+}

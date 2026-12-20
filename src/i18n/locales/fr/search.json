@@ -1,0 +1,24 @@
+{
+  "term": {
+    "label": "Recherche",
+    "clear": "Effacer le champ de recherche"
+  },
+  "group": {
+    "label": "Groupe de matériaux"
+  },
+  "element": {
+    "label": "Élément d'alliage",
+    "option": "{symbol} – {name}"
+  },
+  "system": {
+    "label": "Système de normes"
+  },
+  "all": "Tous",
+  "count_one": "{n} résultat",
+  "count_other": "{n} résultats",
+  "none": {
+    "title": "Aucun résultat",
+    "hint": "Aucun matériau ne correspond à la recherche et aux filtres.",
+    "reset": "Réinitialiser la recherche et les filtres"
+  }
+}

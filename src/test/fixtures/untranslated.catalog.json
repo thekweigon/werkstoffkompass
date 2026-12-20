@@ -1,0 +1,426 @@
+{
+  "schemaVersion": "1.0.0",
+  "catalogVersion": "2026-01-01",
+  "groups": [
+    {
+      "id": "steel",
+      "order": 1
+    },
+    {
+      "id": "stainless-steel",
+      "order": 2
+    },
+    {
+      "id": "aluminium",
+      "order": 3
+    },
+    {
+      "id": "test-group-untranslated",
+      "order": 4
+    }
+  ],
+  "sources": [
+    {
+      "id": "test-source",
+      "title": "TEST DATA - synthetic fixture, not a real source",
+      "publisher": "Werkstoffkompass test fixture",
+      "url": "https://example.invalid/test",
+      "license": "Synthetic test data, not for production use",
+      "accessed": "2026-01-01"
+    }
+  ],
+  "materials": [
+    {
+      "id": "en-aw-6082",
+      "number": "EN AW-6082",
+      "name": "EN AW-AlSi1MgMn",
+      "group": "aluminium",
+      "standard": "EN 573-3",
+      "designations": [
+        {
+          "system": "AA",
+          "value": "6082"
+        }
+      ],
+      "composition": [
+        {
+          "element": "Al",
+          "balance": true
+        },
+        {
+          "element": "Si",
+          "min": 0.7,
+          "max": 1.3
+        },
+        {
+          "element": "Fe",
+          "max": 0.5
+        },
+        {
+          "element": "Cu",
+          "max": 0.1
+        },
+        {
+          "element": "Mn",
+          "min": 0.4,
+          "max": 1
+        },
+        {
+          "element": "Mg",
+          "min": 0.6,
+          "max": 1.2
+        },
+        {
+          "element": "Cr",
+          "max": 0.25
+        },
+        {
+          "element": "Zn",
+          "max": 0.2
+        },
+        {
+          "element": "Ti",
+          "max": 0.1
+        }
+      ],
+      "sourceId": "test-source"
+    },
+    {
+      "id": "1.4301",
+      "number": "1.4301",
+      "name": "X5CrNi18-10",
+      "group": "stainless-steel",
+      "standard": "EN 10088-2",
+      "designations": [
+        {
+          "system": "AISI",
+          "value": "304"
+        }
+      ],
+      "composition": [
+        {
+          "element": "Fe",
+          "balance": true
+        },
+        {
+          "element": "C",
+          "max": 0.07
+        },
+        {
+          "element": "Si",
+          "max": 1
+        },
+        {
+          "element": "Mn",
+          "max": 2
+        },
+        {
+          "element": "P",
+          "max": 0.045
+        },
+        {
+          "element": "S",
+          "max": 0.015
+        },
+        {
+          "element": "N",
+          "max": 0.11
+        },
+        {
+          "element": "Cr",
+          "min": 17.5,
+          "max": 19.5
+        },
+        {
+          "element": "Ni",
+          "min": 8,
+          "max": 10.5
+        }
+      ],
+      "sourceId": "test-source"
+    },
+    {
+      "id": "1.0570",
+      "number": "1.0570",
+      "name": "S355J2",
+      "group": "steel",
+      "standard": "EN 10025-2",
+      "composition": [
+        {
+          "element": "Fe",
+          "balance": true
+        },
+        {
+          "element": "C",
+          "max": 0.2
+        },
+        {
+          "element": "Si",
+          "max": 0.55
+        },
+        {
+          "element": "Mn",
+          "max": 1.6
+        },
+        {
+          "element": "P",
+          "max": 0.025
+        },
+        {
+          "element": "S",
+          "max": 0.025
+        },
+        {
+          "element": "Cu",
+          "max": 0.55
+        },
+        {
+          "element": "Al",
+          "min": 0.02
+        }
+      ],
+      "sourceId": "test-source"
+    },
+    {
+      "id": "1.4016",
+      "number": "1.4016",
+      "name": "X6Cr17",
+      "group": "stainless-steel",
+      "standard": "EN 10088-2",
+      "designations": [
+        {
+          "system": "AISI",
+          "value": "430"
+        }
+      ],
+      "composition": [
+        {
+          "element": "Fe",
+          "balance": true
+        },
+        {
+          "element": "C",
+          "max": 0.08
+        },
+        {
+          "element": "Si",
+          "max": 1
+        },
+        {
+          "element": "Mn",
+          "max": 1
+        },
+        {
+          "element": "P",
+          "max": 0.04
+        },
+        {
+          "element": "S",
+          "max": 0.015
+        },
+        {
+          "element": "Cr",
+          "min": 16,
+          "max": 18
+        }
+      ],
+      "sourceId": "test-source"
+    },
+    {
+      "id": "en-aw-5083",
+      "number": "EN AW-5083",
+      "name": "EN AW-AlMg4,5Mn0,7",
+      "group": "aluminium",
+      "standard": "EN 573-3",
+      "composition": [
+        {
+          "element": "Al",
+          "balance": true
+        },
+        {
+          "element": "Si",
+          "max": 0.4
+        },
+        {
+          "element": "Fe",
+          "max": 0.4
+        },
+        {
+          "element": "Cu",
+          "max": 0.1
+        },
+        {
+          "element": "Mn",
+          "value": 0.7
+        },
+        {
+          "element": "Mg",
+          "min": 4,
+          "max": 4.9
+        },
+        {
+          "element": "Cr",
+          "min": 0.05,
+          "max": 0.25
+        }
+      ],
+      "sourceId": "test-source"
+    },
+    {
+      "id": "1.4404",
+      "number": "1.4404",
+      "name": "X2CrNiMo17-12-2",
+      "group": "stainless-steel",
+      "standard": "EN 10088-2",
+      "designations": [
+        {
+          "system": "AISI",
+          "value": "316L"
+        }
+      ],
+      "composition": [
+        {
+          "element": "Fe",
+          "balance": true
+        },
+        {
+          "element": "C",
+          "max": 0.03
+        },
+        {
+          "element": "Si",
+          "max": 1
+        },
+        {
+          "element": "Mn",
+          "max": 2
+        },
+        {
+          "element": "P",
+          "max": 0.045
+        },
+        {
+          "element": "S",
+          "max": 0.015
+        },
+        {
+          "element": "N",
+          "max": 0.11
+        },
+        {
+          "element": "Cr",
+          "min": 16.5,
+          "max": 18.5
+        },
+        {
+          "element": "Mo",
+          "min": 2,
+          "max": 2.5
+        },
+        {
+          "element": "Ni",
+          "min": 10,
+          "max": 13
+        }
+      ],
+      "sourceId": "test-source"
+    },
+    {
+      "id": "test-untranslated",
+      "number": "TEST-0001",
+      "name": "S235JR",
+      "group": "test-group-untranslated",
+      "standard": "EN 10025-2",
+      "composition": [
+        {
+          "element": "Fe",
+          "balance": true
+        },
+        {
+          "element": "C",
+          "max": 0.17
+        },
+        {
+          "element": "Mn",
+          "max": 1.4
+        },
+        {
+          "element": "P",
+          "max": 0.035
+        },
+        {
+          "element": "S",
+          "max": 0.035
+        },
+        {
+          "element": "N",
+          "max": 0.012
+        },
+        {
+          "element": "Cu",
+          "max": 0.55
+        },
+        {
+          "element": "Xx",
+          "max": 0.1
+        }
+      ],
+      "sourceId": "test-source"
+    },
+    {
+      "id": "en-aw-2024",
+      "number": "EN AW-2024",
+      "name": "EN AW-AlCu4Mg1",
+      "group": "aluminium",
+      "standard": "EN 573-3",
+      "designations": [
+        {
+          "system": "AA",
+          "value": "2024"
+        }
+      ],
+      "composition": [
+        {
+          "element": "Al",
+          "balance": true
+        },
+        {
+          "element": "Si",
+          "max": 0.5
+        },
+        {
+          "element": "Fe",
+          "max": 0.5
+        },
+        {
+          "element": "Cu",
+          "min": 3.8,
+          "max": 4.9
+        },
+        {
+          "element": "Mn",
+          "min": 0.3,
+          "max": 0.9
+        },
+        {
+          "element": "Mg",
+          "min": 1.2,
+          "max": 1.8
+        },
+        {
+          "element": "Cr",
+          "max": 0.1
+        },
+        {
+          "element": "Zn",
+          "max": 0.25
+        },
+        {
+          "element": "Ti",
+          "max": 0.15
+        }
+      ],
+      "sourceId": "test-source"
+    }
+  ]
+}

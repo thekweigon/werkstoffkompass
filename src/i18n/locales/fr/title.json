@@ -1,0 +1,7 @@
+{
+  "app": "Werkstoffkompass",
+  "separator": " – ",
+  "overview": "Liste des matériaux",
+  "material": "Matériau",
+  "notFound": "Matériau introuvable"
+}

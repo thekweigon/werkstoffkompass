@@ -1,0 +1,31 @@
+{
+  "back": "Zurück",
+  "meta": {
+    "heading": "Allgemeine Angaben",
+    "number": "Werkstoffnummer",
+    "name": "Kurzname",
+    "group": "Werkstoffgruppe",
+    "standard": "Norm"
+  },
+  "composition": {
+    "heading": "Zusammensetzung",
+    "caption": "Legierungselemente mit Gehalt in Massen-%",
+    "element": "Element",
+    "name": "Name",
+    "content": "Gehalt (Massen-%)"
+  },
+  "content": {
+    "balance": "Rest"
+  },
+  "source": {
+    "heading": "Quelle",
+    "publisher": "Herausgeber",
+    "license": "Lizenz",
+    "disclaimer": "Demodaten ohne Gewähr."
+  },
+  "notFound": {
+    "title": "Werkstoff nicht gefunden",
+    "hint": "Für diese Adresse ist kein Werkstoff im Katalog hinterlegt.",
+    "toOverview": "Zur Übersicht"
+  }
+}
