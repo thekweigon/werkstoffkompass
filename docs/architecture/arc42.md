@@ -10,12 +10,12 @@ Siehe `docs/vision.md` und `docs/quality-goals.md`. Top-3-Qualitätsziele: (1) f
 |---|---|
 | iOS-Fokus, PWA über Safari/Homescreen; Release 1 nur online, ab Release 2 auch offline (F-03) | Web-App, Test mit WebKit; ab Release 2 eigener Service Worker für die App-Shell und Katalog in IndexedDB (ADR-0009); kein Hintergrund-Abgleich bei geschlossener App |
 | Katalog getrennt von der App-Version, alles oder nichts (Entscheidung PO, NFR-13) | Katalog wird von der App geladen, geprüft (`parseCatalog`, US-015) und atomar gespeichert; der Service Worker fängt `data/**` nicht ab |
-| Kein Server, keine Konten | statische Dateien; Katalog als JSON mit der App |
+| Kein eigener Server, keine Konten und keine personenbezogenen Daten in der App; Zugangsschutz des Hosters vorgeschaltet (ADR-0012, dauerhaft, Entscheidung PO, 2026-12-21) | statische Dateien; Katalog als JSON mit der App; E-Mail-Adressen und Zugriffsprotokolle verarbeitet nur der Zugangsschutz beim Hoster (NFR-04) |
 | Lizenzfreie Demodaten (30–60 Werkstoffe: Stähle, nichtrostende Stähle, Aluminium) | Quellen im Katalog und in `docs/data/katalog-quellen.md` |
 | DE (Quelle) + FR, WCAG 2.2 AA | Textkataloge, `lang`-Attribut, axe-Prüfung, Touch-Ziele ≥ 44 px |
 | Release 1 in höchstens 2 Tagen | Tech-Radar-Standard, minimale Abhängigkeiten |
 | Gestaltung frei, iOS-Stil, Dunkelmodus Pflicht (Vision „Gestaltung“) | Design-Variablen in `src/styles/theme.css`, `prefers-color-scheme`, a11y-Prüfung in beiden Modi (ADR-0007) |
-| Hosting: Cloudflare Pages, öffentlich unter `*.pages.dev` (ADR-0008) | Hash-Routing und relative Pfade: läuft auf jedem statischen Hosting (ADR-0004) |
+| Hosting: Cloudflare Pages unter `*.pages.dev` (ADR-0008), Zugang dauerhaft nur für Eingeladene über Cloudflare Access (ADR-0012, Entscheidung PO, 2026-12-21) | Hash-Routing und relative Pfade: läuft auf jedem statischen Hosting (ADR-0004) |
 
 ## 3. Kontextabgrenzung
 ```mermaid
@@ -349,8 +349,8 @@ Ohne gespeicherten Katalog zeigt die Übersicht bzw. Detailansicht statt „Kein
 |---|---|---|
 | Lokal / Agenten-Container | `npm run dev`, `vite preview` (Port 4173) | Entwicklung, E2E (Chromium; WebKit fehlt im Container) |
 | CI (GitHub Actions) | Node aus `.nvmrc`, `npm ci`, `scripts/check.sh` mit `REQUIRE_CATALOG=1`, `E2E_REQUIRE_WEBKIT=1` | Nachweis aller Gates; deployt nicht |
-| Vorschau (Cloudflare Pages) | Build je Pull Request/Branch (`npm run build` → `dist`), öffentliche Vorschau-Adresse | Sichtprüfung vor Freigabe 2 |
-| Produktion (Cloudflare Pages) | Build aus `main` nach Merge des Release-PR, `https://<projekt>.pages.dev` (ADR-0008) | Nutzung auf dem iPhone |
+| Vorschau (Cloudflare Pages) | Build je Pull Request/Branch (`npm run build` → `dist`), Vorschau-Adresse hinter Cloudflare Access (ADR-0012) | Sichtprüfung vor Freigabe 2 |
+| Produktion (Cloudflare Pages) | Build aus `main` nach Merge des Release-PR, `https://<projekt>.pages.dev` (ADR-0008); davor der Zugangsschutz Cloudflare Access für Produktion und Vorschauen (ADR-0012, Einmal-PIN per E-Mail, dauerhaft) | Nutzung auf dem iPhone |
 
 `dist/` enthält `index.html`, gehashte JS/CSS, `manifest.webmanifest`, Icons, `data/catalog.json` und `_headers` (Security- und Cache-Header für Cloudflare Pages; Stufe 40 prüft CSP-Gleichlauf mit der Meta-CSP). Alle Pfade relativ (`base: './'`), daher unabhängig vom Hosting-Pfad. HTTPS ist Voraussetzung für die Homescreen-App.
 
@@ -398,7 +398,7 @@ flowchart LR
 
 ## 8. Querschnittliche Konzepte
 - **Fehlerbehandlung:** `CatalogLoadError` mit Art (`network`, `http`, `timeout`, `format`); dieselbe Fehleransicht in Übersicht und Detail (US-003 AK-9); React-Error-Boundary in der Shell zeigt eine allgemeine Fehlermeldung mit Neuladen.
-- **Logging:** kein Fernlogging (kein Server, keine personenbezogenen Daten); Fehler nur in die Browser-Konsole.
+- **Logging:** kein Fernlogging (kein eigener Server, keine personenbezogenen Daten in der App; der vorgeschaltete Zugangsschutz protokolliert beim Hoster, NFR-04); Fehler nur in die Browser-Konsole.
 - **Sicherheit:** keine Secrets; Content-Security-Policy per `<meta>` (`default-src 'self'`, `base-uri 'self'`, keine Inline-Skripte) und als HTTP-Header aus `public/_headers` mit zusätzlich `frame-ancestors 'none'` u. a. (ADR-0008); kein `dangerouslySetInnerHTML`/`eval` (Guard G6); Abhängigkeits-Scan (Stufe 60).
 - **Mehrsprachigkeit:** ADR-0003; Texte nur in `src/i18n/locales/`, Zahlen nur über `format.ts`, `html lang` je Sprache.
 - **Gestaltung:** iOS-Stil, Systemschrift, Farben/Schriften nur als Tokens aus `src/styles/theme.css`; hell/dunkel nach Systemeinstellung (ADR-0007).

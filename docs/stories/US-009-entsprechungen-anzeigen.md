@@ -3,7 +3,7 @@ id: US-009
 titel: Entsprechungen in anderen Normen anzeigen
 feature: F-04
 prioritaet: soll
-status: in-arbeit
+status: fertig
 nfr: [NFR-03, NFR-07, NFR-08, NFR-09, NFR-12]
 ---
 

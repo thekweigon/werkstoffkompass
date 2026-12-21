@@ -3,7 +3,7 @@ id: US-002
 titel: Werkstoffe suchen und filtern
 feature: F-01
 prioritaet: muss
-status: in-arbeit
+status: fertig
 nfr: [NFR-03, NFR-06, NFR-07]
 release: "0.1.0 (2026-12-09)"
 aenderung: "Release 2 (Entscheidung PO, 2026-12-10): AK-12 bis AK-15"

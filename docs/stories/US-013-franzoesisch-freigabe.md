@@ -3,7 +3,7 @@ id: US-013
 titel: Französisch nach Freigabe als geprüft führen
 feature: F-02
 prioritaet: soll
-status: in-arbeit
+status: fertig
 nfr: [NFR-09]
 ---
 

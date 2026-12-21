@@ -3,7 +3,7 @@ id: US-004
 titel: Sprache Deutsch und Französisch
 feature: F-02
 prioritaet: muss
-status: in-arbeit
+status: fertig
 nfr: [NFR-03, NFR-09, NFR-11]
 release: "0.1.0 (2026-12-09); AK-11 mit 0.2.0"
 ---

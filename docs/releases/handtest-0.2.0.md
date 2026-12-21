@@ -155,9 +155,32 @@ Vorschau Stand 7d0700c, Safari, größte Textgröße bzw. Zoom 200 %, hell und d
 
 ## Release-Kandidat 0.2.0-rc.1 (2026-12-16)
 
-- Auslieferung vom Mac des PO: Commit `7a6c4923e3eac18681dd61f2cfce63e1c0ffd670`, Hash-Adresse `c2fa8a9b`, Alias Vorschau. Build auf dem Mac identisch mit dem Linux-Build desselben Commits (`index-BsIHU4w3.js`, `index-DFb18g3H.css`); vollständige Prüfung unter Linux auf diesem Stand grün.
+- Auslieferung vom Mac des PO: Commit `7a6c4923e3eac18681dd61f2cfce63e1c0ffd670`, Hash-Adresse `<hash>`, Alias Vorschau. Build auf dem Mac identisch mit dem Linux-Build desselben Commits (`index-BsIHU4w3.js`, `index-DFb18g3H.css`); vollständige Prüfung unter Linux auf diesem Stand grün.
 - Kurztest PO auf dem iPhone, alles ✅: Katalogstand 09.12.2026 und C22 wieder vorhanden (Test-Katalog B entfernt), 11.4, Suche mit Punkt, Entsprechungen, Flugmodus („Offline – gespeicherter Stand“), Französisch, Kompass-Symbol auf dem Home-Bildschirm nach der Ausnahme für `/icons/*` und `/manifest.webmanifest` (ADR-0012 H7).
-- Offen nach der Sperre (ab 2026-12-21, 13:00): Abschnitt 18 der Checkliste (US-020 H8, inkl. 18.14 Befund F-2), VoiceOver (Abschnitt 15).
+- Abschnitt 18 (US-020 H8, inkl. 18.14 Befund F-2) am 2026-12-21 bestanden. Offen bleibt VoiceOver (Abschnitt 15), bewusst nach dem Release.
+
+## 18. Anmeldung nötig (US-020, ADR-0012 H8) – 2026-12-21
+
+Vorschau 0.2.0-rc.1 (Commit `7a6c492`), iPhone, Homescreen-App und Safari; Sitzung jeweils in Cloudflare Zero Trust widerrufen (wirkt für alle Anwendungen hinter dem Zugangsschutz).
+
+| # | Ergebnis | Bemerkung |
+|---|---|---|
+| 18.1 | ✅ | „Anmeldung nötig – gespeicherter Stand“ mit „Anmelden“, nicht „Offline“ |
+| 18.2 | ✅ | Suche, Filter, Detail nutzbar |
+| 18.3 | ✅ | |
+| 18.4 | ✅ | VoiceOver |
+| 18.5 | ✅ | Anmeldung per Mail-Code, Rückkehr auf die Übersicht |
+| 18.6 | ➖ | Beobachtung: Rückleitung **ohne** `?login` |
+| 18.7 | ✅ | |
+| 18.8 | ✅ | Vollbild bleibt |
+| 18.9 | ✅ | |
+| 18.10 | ✅ | |
+| 18.11 | ✅ | |
+| 18.12 | ✅ | |
+| 18.13 | ✅ | Französisch |
+| 18.14 | ✅ | Befund F-2 auf dem iPhone nicht reproduzierbar: Abbruch auf der Anmeldeseite führt zurück zur Liste mit Hinweis |
+
+Ergebnis: Abschnitt 18 bestanden (PO, 2026-12-21). Offen bleibt nur VoiceOver Abschnitt 15 (nach dem Release, Entscheidung PO 2026-12-10).
 
 ## 17. Bekannte Grenze
 

@@ -3,7 +3,7 @@ id: US-015
 titel: Katalog zur Laufzeit prüfen (Verweise und Eindeutigkeit)
 feature: F-05
 prioritaet: muss
-status: in-arbeit
+status: fertig
 nfr: [NFR-10, NFR-13, NFR-14]
 ---
 

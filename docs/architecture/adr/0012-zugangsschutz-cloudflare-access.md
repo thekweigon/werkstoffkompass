@@ -2,6 +2,7 @@
 
 - **Status:** angenommen (Freigabe 1 PO, 2026-12-15: Variante Z1; Link für die Präsentation ist die Produktion). Noch offen beim PO: Sitzungsdauer, Vision/DSGVO-Formulierung, US-020 und Reihenfolge zu Release 2, Service Token für den Rauchtest, Team-Name
 - **Datum:** 2026-12-15
+- **Vermerk (2026-12-21):** Vision und F-03 wurden am 2026-12-21 angepasst (Entscheidung PO). Der Schutz gilt dauerhaft, nicht nur für Testphase und Präsentation. Die Entscheidung selbst ist unverändert.
 - **Bezug:** ADR-0008 (ersetzt dort im Fall der Annahme die Aussage „öffentlich erreichbar“ samt Konsequenz „Vorschau-Adressen sind öffentlich“), ADR-0009 (Service Worker, Katalog offline), ADR-0010/ADR-0011 (Auslieferung, Rauchtest), Vision (Nicht-Ziel „Nutzerkonten, Anmeldung, persönliche Daten“; „DSGVO nicht relevant“), F-03 („keine Konten“), NFR-08, NFR-10, NFR-12, NFR-13, Qualitätsziele 1 (Funktionale Eignung), 3 (Sicherheit), Zuverlässigkeit
 
 Kennzeichnung wie in ADR-0010: **„zu prüfen“** markiert Aussagen über Cloudflare oder iOS, die in dieser Sitzung nicht aus einer erreichbaren Quelle belegt werden konnten (Herstellerdoku nur über Suchergebnisse lesbar, `developers.cloudflare.com` aus der Sitzung nicht erreichbar). Sie werden in den Handtests H1–H9 (Abschnitt „Handtests“) geklärt; das Ergebnis wird hier nachgetragen.

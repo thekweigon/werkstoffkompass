@@ -3,7 +3,7 @@ id: US-006
 titel: Katalog offline verfügbar
 feature: F-03
 prioritaet: muss
-status: in-arbeit
+status: fertig
 nfr: [NFR-05, NFR-08, NFR-10, NFR-12, NFR-13]
 ---
 

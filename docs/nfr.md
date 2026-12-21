@@ -2,12 +2,13 @@
 
 Jede NFR muss **messbar** sein. Der Architekt leitet daraus Prüfungen in `scripts/check.d/` ab.
 
-Entscheidung PO (2026-12-09): Die Vorlage-NFRs NFR-01 (API-Antwortzeiten) und NFR-04 (Datenschutz) entfallen, weil es in Release 1 keinen Server und keine personenbezogenen Daten gibt. Die IDs werden nicht neu vergeben.
+Entscheidung PO (2026-12-09): Die Vorlage-NFR NFR-01 (API-Antwortzeiten) entfällt, weil es keinen eigenen Server gibt. Die ID wird nicht neu vergeben. NFR-04 (Datenschutz) entfiel ebenfalls, gilt aber wieder ab 2026-12-21 (Entscheidung PO, 2026-12-21), weil der Zugangsschutz (ADR-0012) E-Mail-Adressen und Zugriffsdaten verarbeitet.
 
 | ID | Kategorie | Anforderung | Messung / Nachweis |
 |---|---|---|---|
 | NFR-02 | Sicherheit | Keine bekannten Schwachstellen mit Schweregrad hoch/kritisch in Abhängigkeiten | Dependency-Scan in CI |
 | NFR-03 | Barrierefreiheit | WCAG 2.2 AA für alle Oberflächen (einschließlich Seitentitel je Ansicht, 2.4.2, und Sprache von Textteilen, 3.1.2); Touch-Ziele mindestens 44 × 44 CSS-Pixel; Textkontrast mindestens 4,5:1 | automatischer a11y-Test (axe, u. a. `document-title`) + Review |
+| NFR-04 | Datenschutz | Die App speichert und überträgt keine personenbezogenen Daten (kein Tracking, keine Analyse, keine Cookies der App, keine Fremd-Skripte). Personenbezogene Daten (E-Mail-Adressen der Eingeladenen, Zugriffsprotokolle) werden ausschließlich im Zugangsschutz des Hosters verarbeitet; der Umfang ist in der Datenschutzinformation beschrieben (Entscheidung PO, 2026-12-21). | Teilweise geprüft: Content-Security-Policy `default-src 'self'` (kein `connect-src` und kein `script-src` für fremde Hosts) in `vite.config.ts` und `public/_headers`; Stufe 40 (`scripts/check.d/40-build-size.sh`) prüft, dass Header-CSP und Meta-CSP übereinstimmen; Guard G2 (Stufe 15) beschränkt Netzwerkzugriffe auf `src/catalog/`; Guard G6 verbietet `eval`/`innerHTML`. Offen (Prüfung fehlt): Skript, das fremde Hosts in der CSP bzw. in `dist/` ausschließt, Prüfung auf Tracking-/Analyse-Abhängigkeiten, Prüfung „keine Cookies der App“, Handtest zur Datenschutzinformation. |
 | NFR-05 | Effizienz / Ladezeit | Erstes Laden der App samt Katalog auf iPhone über simuliertes 4G (1,6 Mbit/s, 150 ms Latenz) in höchstens 3 s bis zur sichtbaren Liste; ausgelieferte Dateien (ab Release 2 einschließlich Service Worker) komprimiert höchstens 500 KB | Lighthouse in CI bzw. Größenprüfung in `scripts/check.d/` |
 | NFR-06 | Effizienz / Reaktionszeit | Suche und Filter aktualisieren die Liste bei 60 Werkstoffen in höchstens 100 ms nach der Eingabe | Komponententest mit Zeitmessung |
 | NFR-07 | Benutzbarkeit / Touch | Alle Bedienelemente mindestens 44 × 44 CSS-Pixel, Abstand mindestens 8 px | a11y-Test (Geometrieprüfung) |

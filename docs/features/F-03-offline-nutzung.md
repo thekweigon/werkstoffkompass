@@ -13,7 +13,7 @@ Die App ist auch ohne Netz benutzbar, z. B. in Hallen ohne Empfang: Nach dem ers
 Der Facharbeiter kann sich auf die App verlassen, auch wenn am Einsatzort kein oder nur schwacher Empfang herrscht. Er sieht, welchen Katalogstand er gerade nutzt.
 
 ## Abgrenzung
-- Kein Server, keine Konten, keine personenbezogenen Daten; es werden nur die öffentlich ausgelieferten App-Dateien und der Katalog auf dem Gerät gespeichert.
+- Kein eigener Server, keine Konten in der App, keine personenbezogenen Daten in der App; es werden nur die ausgelieferten App-Dateien und der Katalog auf dem Gerät gespeichert. Der Zugang ist durch einen vorgeschalteten Zugangsschutz des Betreibers (Einmal-PIN per E-Mail, ADR-0012) auf eingeladene Personen beschränkt; er bleibt auch nach der Präsentation bestehen. Dessen Verarbeitung von E-Mail-Adressen und Zugriffsdaten liegt beim Hoster, nicht in der App (Entscheidung PO, 2026-12-21).
 - Kein Hintergrund-Abgleich bei geschlossener App (iOS bietet das für Web-Apps nicht zuverlässig); Aktualisierung erfolgt beim Öffnen oder auf Wunsch.
 - Keine Änderung am Katalogformat (Schema v1 bleibt); der große, redaktionell gepflegte Katalog mit echten Normdaten bleibt „später“.
 - Gerätefunktionen (Kamera, Push), Sprachsteuerung und weitere Sprachen bleiben „später“ (siehe `docs/vision.md`).

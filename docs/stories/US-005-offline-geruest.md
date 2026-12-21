@@ -3,7 +3,7 @@ id: US-005
 titel: Offline-Gerüst – App startet ohne Netz
 feature: F-03
 prioritaet: muss
-status: in-arbeit
+status: fertig
 nfr: [NFR-05, NFR-08, NFR-12]
 ---
 
@@ -28,4 +28,4 @@ nfr: [NFR-05, NFR-08, NFR-12]
 - Widerspruch/Anpassung: US-001 AK-5, US-003 AK-9 und NFR-10 gelten unverändert für den Fall „kein Netz und kein gespeicherter Stand“ (siehe US-006). Handtest-Punkt 2.6 in `docs/manual/handtest-iphone.md` („kein Offline-Betrieb in Release 1“) wird mit dieser Story überholt und ist anzupassen.
 - Architektur: neues ADR zur Offline-Strategie nötig (siehe F-03); Entscheidung des Architekten, nicht der Story. Die Frage nach Playwright-WebKit und Service Workern ist vorab zu klären; fehlt die Unterstützung, wird der Nachweis für WebKit durch den iPhone-Handtest ersetzt und das im Plan benannt.
 - Arbeitsweise (Lehre Release 1): Vorschau-Adresse (Branch-Vorschau) je Story-Branch; Handtest auf dem iPhone mit Safari und als Homescreen-App: 1) einmal mit Netz öffnen, 2) Flugmodus, 3) App beenden und neu starten, 4) Detail-Adresse im Flugmodus öffnen. WebKit-Tests lokal vor jedem Push.
-- Datenschutz: Es werden keine personenbezogenen Daten gespeichert (nur App-Dateien); Vision-Aussage zur DSGVO bleibt gültig.
+- Datenschutz: Die App speichert keine personenbezogenen Daten (nur App-Dateien). Der vorgeschaltete Zugangsschutz (ADR-0012) verarbeitet E-Mail-Adressen beim Hoster; die Vision-Aussage „DSGVO nicht relevant“ wurde am 2026-12-21 entsprechend angepasst (Entscheidung PO, 2026-12-21, siehe NFR-04).

@@ -3,7 +3,7 @@ id: US-014
 titel: Seitentitel je Ansicht
 feature: F-05
 prioritaet: soll
-status: in-arbeit
+status: fertig
 nfr: [NFR-03, NFR-09]
 ---
 

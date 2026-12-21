@@ -4,6 +4,8 @@ Für Klaus (Product Owner). Dauer: ca. 15 Minuten, einmalig. Grundlage: ADR-0008
 
 Hinweis: Cloudflare ändert Menünamen und Anordnung gelegentlich. Die Namen unten stammen aus ADR-0008 und wurden nicht an deinem Konto geprüft. Weichen sie ab, suche den sinngemäß gleichen Punkt.
 
+**Zugang:** Produktion und Vorschauen sind dauerhaft durch Cloudflare Access geschützt (ADR-0012, Entscheidung PO, 2026-12-21); nur eingeladene Personen erreichen die App, siehe Abschnitt „Datenschutz, Einladungen und Zugriffsprotokolle“.
+
 **Live-Stand Release 0.1.0:** Das Projekt heißt `werkstoffkompass` und ist ein **Pages**-Projekt (kein Worker).
 - Produktion: https://<projekt>.pages.dev
 - Branch-Vorschau: `https://<branch>.<projekt>.pages.dev` (genaue Adresse je Branch im Dashboard unter Deployments ablesen)
@@ -55,9 +57,22 @@ Schlägt der Build fehl: Unter Deployments das Build-Protokoll öffnen und die M
 Trage diese Adresse im Handtest unter „Adresse der Test-Installation“ ein.
 
 ## 6. Wichtig: Alles ist öffentlich
-Produktions- und Vorschau-Adressen sind für jeden erreichbar, der die Adresse kennt. Es gibt keine Anmeldung. Das Repository bleibt privat. Die App enthält keine personenbezogenen Daten und keine Secrets (ADR-0008). Gib Adressen trotzdem nur an Personen weiter, die sie brauchen.
+Ohne Zugangsschutz sind Produktions- und Vorschau-Adressen für jeden erreichbar, der die Adresse kennt (ADR-0008). Mit dem Zugangsschutz (ADR-0012, dauerhaft, Entscheidung PO, 2026-12-21) erreichen nur eingeladene Personen die App; sie melden sich mit Einmal-PIN per E-Mail an (Dienst von Cloudflare Access). Die App selbst hat keine Konten und enthält keine personenbezogenen Daten und keine Secrets. Das Repository bleibt privat. Gib Adressen trotzdem nur an Personen weiter, die sie brauchen. Zum Verhalten bei abgelaufener Sitzung siehe „Abgelaufene Sitzung“ weiter unten; zu Datenschutz und Einladungen siehe den folgenden Abschnitt.
 
-Hinweis: Mit dem Zugangsschutz (ADR-0012) gilt das nicht mehr; siehe „Abgelaufene Sitzung“ weiter unten.
+## Datenschutz, Einladungen und Zugriffsprotokolle
+Entscheidung PO, 2026-12-21: Der Zugangsschutz verarbeitet E-Mail-Adressen und Zugriffsdaten beim Hoster; die App selbst verarbeitet keine personenbezogenen Daten (NFR-04).
+
+**Mustertext für die Einladung (Entscheidung PO, 2026-12-21: kurzer Text in der Einladungsmail, keine eigene Story).** Passe ihn bei Bedarf an. Er ersetzt keine Rechtsberatung; bei Zweifeln hole fachlichen Rat ein.
+
+> Datenschutz-Hinweis: Der Zugang zur App ist geschützt. Beim Anmelden gibst du deine E-Mail-Adresse ein und erhältst einen Einmal-Code. Dabei verarbeitet der Zugangsschutz deine E-Mail-Adresse und Zugriffsdaten (Zeitpunkt, IP-Adresse). Zweck ist allein der Zugangsschutz. Verantwortlich ist der Betreiber der App; der Hoster (Cloudflare) verarbeitet die Daten als Dienstleister. Die App selbst speichert keine persönlichen Daten und enthält kein Tracking. Auf Wunsch wird dein Zugang entzogen und deine Adresse von der Liste gestrichen; schreibe dazu einfach zurück.
+
+Offen und zu prüfen: Ob für diesen kleinen Kreis weitere Pflichten gelten (z. B. Vertrag zur Auftragsverarbeitung mit dem Hoster) und ob der Text genügt, ist nicht geprüft. Ein Hinweis in der App folgt erst, wenn der Kreis über Bekannte hinaus wächst.
+
+**Einladungsliste (Entscheidung PO, 2026-12-21).** Nur du pflegst die Liste der eingeladenen Adressen, im Dashboard der Zugangsregel. Die Adressen stehen nie im Repository.
+- Zugang entziehen: Adresse aus der Regel streichen **und** die Sitzung der Person widerrufen (Zero Trust › Benutzer › Sitzungen widerrufen); sonst bleibt eine bestehende Sitzung bis zu ihrem Ablauf gültig. Beachte die Sperre bis 2026-12-21, 13:00 im Abschnitt „Abgelaufene Sitzung“.
+- Vor jedem Release: Liste durchgehen und streichen, wer keinen Zugang mehr haben soll.
+
+**Zugriffsprotokolle (Entscheidung PO, 2026-12-21).** Es gilt die Standardfrist des Hosters; es gibt keine eigene Ablage und keinen Export. Die Frist ist **zu prüfen**: Lies sie in der Dokumentation bzw. im Dashboard von Cloudflare nach und trage sie hier ein: Aufbewahrungsfrist = _zu prüfen_.
 
 ## 7. Rollback (zurück zu einer früheren Version)
 1. Cloudflare › Workers & Pages › dein Projekt › Deployments.
