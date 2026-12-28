@@ -4,6 +4,9 @@ import { useI18n } from '../../i18n';
 import { formatContent } from '../../i18n/format';
 
 const CELL = 'px-2 py-2 text-left align-top wrap-break-word min-[375px]:px-4';
+// Below 375 px the name column gives up right padding, so that "Molybdenum" stays unbroken at 320 px (US-022).
+// The content column keeps its own left padding, so the two columns stay apart.
+const CELL_NAME = 'py-2 pr-1 pl-2 text-left align-top wrap-break-word min-[375px]:px-4';
 // The symbol column holds 1-2 characters, so it keeps the narrow padding at every width.
 const CELL_SYMBOL = 'px-2 py-2 text-left align-top wrap-break-word';
 
@@ -29,7 +32,7 @@ export function CompositionTable({ material }: { material: Material }) {
           <th scope="col" className={`${CELL_SYMBOL} w-[20%]`}>
             {t('detail:composition.element')}
           </th>
-          <th scope="col" className={CELL}>
+          <th scope="col" className={CELL_NAME}>
             {t('detail:composition.name')}
           </th>
           <th scope="col" className={`${CELL} w-[38%] text-right`}>
@@ -45,7 +48,7 @@ export function CompositionTable({ material }: { material: Material }) {
               <th scope="row" className={`${CELL_SYMBOL} font-semibold`}>
                 {entry.element}
               </th>
-              <td className={CELL}>
+              <td className={CELL_NAME}>
                 <span lang={name.lang}>{name.text}</span>
               </td>
               <td className={`${CELL} text-right tabular-nums`}>
