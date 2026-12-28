@@ -90,8 +90,9 @@ export function DetailPage({ id }: { id: string }) {
     headingRef.current?.focus({ preventScroll: true });
   }, [id, ready, found]);
 
+  // Below 375 px the page margin is halved, which gives the composition table more width (US-022).
   return (
-    <section className="px-4 pb-8">
+    <section className="px-2 pb-8 min-[375px]:px-4">
       <header className="py-1">
         <BackButton />
       </header>

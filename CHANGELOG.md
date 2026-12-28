@@ -10,6 +10,10 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionier
 
 ### Geändert
 - Einheits- und E2E-Tests laufen standardmäßig mit deutscher Gerätesprache; die Kopfzeile hat auch zweizeilig eine ganzzahlige Höhe (US-022).
+- Mit drei Sprachen bleibt die Kopfleiste bei 390 px einzeilig (schmalere Knöpfe des Sprachumschalters unter 430 px); auf sehr schmalen Geräten (unter 375 px) hat die Zusammensetzungstabelle mehr Platz (US-022).
+
+### Behoben
+- Englische Elementnamen und der Spaltenkopf „Element“ brechen bei 320 px nicht mehr im Wort um (US-022, US-003/AK-2, AK-10).
 
 ## [0.2.0] - 2026-12-21
 

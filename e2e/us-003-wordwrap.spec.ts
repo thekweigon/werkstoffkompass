@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { expect, test, type Page } from '@playwright/test';
 import { forceWideFont } from './support/wide-font';
@@ -146,5 +146,28 @@ for (const [lang, locale] of [
         });
       }
     }
+  });
+}
+
+// US-003/AK-2, AK-10: the column headers of the composition table, for every delivered locale (derived from the folders).
+for (const lang of readdirSync(resolve(process.cwd(), 'src/i18n/locales'))) {
+  test.describe(`table header (${lang})`, () => {
+    test.use({ locale: lang });
+    const { composition } = readJson<{ composition: Record<string, string> }>(
+      `src/i18n/locales/${lang}/detail.json`,
+    );
+
+    test(`US-003/AK-2, AK-10: column headers have no word broken inside the word at 320 px (${lang})`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width: 320, height: 800 });
+      await page.goto(detailUrl(catalog.materials[0]!));
+      await expect(page.getByRole('table').locator('thead th')).toHaveText([
+        composition.element!,
+        composition.name!,
+        composition.content!,
+      ]);
+      expect(await brokenWords(page, 'thead th'), 'column headers').toEqual([]);
+    });
   });
 }
