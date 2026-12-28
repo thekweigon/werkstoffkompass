@@ -3,7 +3,8 @@ import { useI18n } from '../../i18n';
 /**
  * iOS-like segmented control: one button per registered language (NFR-11, US-004/AK-2, AK-10).
  * The group label is read by VoiceOver; each option is named in its own language.
- * Narrow padding below 430 px, so that three languages fit next to the title at 390 px (US-022).
+ * Narrow padding below 430 px (widest iPhone portrait width): with the wide padding, title plus three languages
+ * need about 425 px, so only from 430 px on do both fit on one line; the narrow padding also fits at 390 px (US-022).
  */
 export function LanguageSwitcher() {
   const { t, lang, languages, setLanguage } = useI18n();

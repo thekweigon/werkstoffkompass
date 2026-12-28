@@ -4,12 +4,13 @@ import { useI18n } from '../../i18n';
 import { formatContent } from '../../i18n/format';
 
 const CELL = 'px-2 py-2 text-left align-top wrap-break-word min-[375px]:px-4';
-// Below 375 px the symbol and name columns use narrower padding, so that at 320 px neither the column header
-// "Element" nor the name "Molybdenum" breaks inside the word (US-022).
-// The content column keeps its own left padding, so the columns stay apart.
-const CELL_NAME = 'py-2 pr-1 pl-1.5 text-left align-top wrap-break-word min-[375px]:px-4';
-// The symbol column holds 1-2 characters, so it keeps narrow padding at every width.
-const CELL_SYMBOL = 'py-2 pr-0 pl-1.5 text-left align-top wrap-break-word min-[375px]:px-2';
+// 375 px is the narrowest width of current iPhones; below it (320 px) every pixel counts, so the detail view
+// narrows its page margin (DetailPage) and the symbol and name columns give up right padding. This leaves room
+// to spare around "Element", "Molybdenum" and the longest content range, also with other system fonts (US-022).
+const CELL_NAME = 'py-2 pr-1 pl-2 text-left align-top wrap-break-word min-[375px]:px-4';
+// The symbol column holds 1-2 characters; its header "Element" is the widest content, so it has no right padding
+// at any width (the next column brings its own left padding).
+const CELL_SYMBOL = 'py-2 pr-0 pl-2 text-left align-top wrap-break-word';
 
 /**
  * A range "min – max" may only break after the dash, never inside a number; signs stay with their number.
@@ -51,7 +52,9 @@ export function CompositionTable({ material }: { material: Material }) {
                 {entry.element}
               </th>
               <td className={CELL_NAME}>
-                <span lang={name.lang}>{name.text}</span>
+                <span lang={name.lang} className="hyphens-auto">
+                  {name.text}
+                </span>
               </td>
               <td className={`${CELL} text-right tabular-nums`}>
                 {typographicContent(formatContent(classifyContent(entry), lang, t))}

@@ -9,8 +9,8 @@ import { useI18n } from '../i18n';
 // the whole bar; otherwise the title takes the first line and the switcher wraps below it, right-aligned.
 // The flex basis is the title's own width (not a fixed one), so the title is never squeezed into breaking.
 // Either way the page never scrolls horizontally (320 px, 200 % text).
-// At 390 px both fit on one line (compact switcher padding), which keeps the first list entry fully visible on a
-// 390 x 664 viewport: tapping it needs no scrolling, and back shows the top again (US-003/AK-4).
+// At 390 px both fit on one line (compact switcher padding): a UX choice that saves vertical space, so more of
+// the page is visible under the sticky bar.
 // leading-6 keeps the bar height at whole pixels when the title has its own line (US-022).
 // The title is not a heading; each page owns its h1.
 export function AppShell({ children }: { children: ReactNode }) {
