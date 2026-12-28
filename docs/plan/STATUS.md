@@ -17,7 +17,7 @@ Diese Datei ist die Sicht für den PO. Quelle der Wahrheit bleiben die Story-Dat
 | Story | Titel | Status | AK gesamt | AK mit Test | Nächster Schritt |
 |---|---|---|---|---|---|
 | US-004 | Sprache Deutsch und Französisch | released (0.2.0) | 11 | 11 | – |
-| US-022 | Englisch als dritte Sprache | fertig (AK und Handtest iPhone vom PO bestätigt, 2026-12-28) | 6 | 6 | Release durch den PO |
+| US-022 | Englisch als dritte Sprache | fertig (AK und Handtest iPhone vom PO bestätigt, 2026-12-28); Nachbesserung Layout nach Prüflauf unter Linux (Branch `story/US-022-nachbesserung`) | 6 | 6 | PR der Nachbesserung, dann Release durch den PO |
 
 ## Daten
 

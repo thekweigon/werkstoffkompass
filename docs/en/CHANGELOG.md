@@ -12,6 +12,10 @@ Format based on [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), versio
 
 ### Changed
 - Unit and E2E tests run with a German device language by default; the header has a whole-pixel height even on two lines (US-022).
+- With three languages the header stays on one line at 390 px (narrower language switcher buttons below 430 px); on very narrow devices (below 375 px) the composition table has more room (US-022).
+
+### Fixed
+- English element names and the column header “Element” no longer break inside the word at 320 px (US-022, US-003/AK-2, AK-10).
 
 ## [0.2.0] - 2026-12-21
 
