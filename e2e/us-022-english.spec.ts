@@ -106,3 +106,51 @@ test('US-022/AK-6: every German key exists in English and vice versa (locale fil
     expect(keys('en'), ns).toEqual(keys('de'));
   }
 });
+
+// Release 0.3.0 regression: views whose older specs only run in German and French.
+test.describe('release 0.3.0 regression in English', () => {
+  test.use({ locale: 'en-US' });
+  const detailHash = (id: string) => `/#/material/${encodeURIComponent(id)}`;
+  const titled = (view: string) => `${view}${title.separator}${title.app}`;
+
+  test('US-022/AK-2, US-014/AK-2, US-014/AK-3: detail and not-found titles in English', async ({
+    page,
+  }) => {
+    const m = catalog.materials[0]!;
+    await page.goto(detailHash(m.id));
+    await expect(page).toHaveTitle(titled(`${m.number} ${m.name}`));
+    await page.goto(detailHash('unknown-xyz'));
+    await expect(page).toHaveTitle(titled(title.notFound!));
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+      readJson<Tree>('src/i18n/locales/en/detail.json').notFound!.title!,
+    );
+  });
+
+  test('US-022/AK-3, US-009/AK-2, US-009/AK-9: equivalents heading and note in English; designations stay', async ({
+    page,
+  }) => {
+    const eq = readJson<Tree>('src/i18n/locales/en/equivalents.json');
+    const m = (catalog.materials as { id: string; designations?: { value: string }[] }[]).find(
+      (x) => x.designations?.length,
+    )!;
+    await page.goto(detailHash(m.id));
+    await expect(page.getByRole('heading', { level: 2, name: eq.heading! })).toBeVisible();
+    await expect(page.getByText(eq.note!, { exact: true })).toBeVisible();
+    for (const d of m.designations!) await expect(page.locator('main')).toContainText(d.value);
+  });
+
+  test('US-022/AK-3, US-002/AK-5: result count and empty result in English', async ({ page }) => {
+    const search = readJson<Tree>('src/i18n/locales/en/search.json');
+    const count = (n: number) =>
+      (n === 1 ? search.count_one! : search.count_other!).replace('{n}', String(n));
+    await page.goto('/#/');
+    await expect(page.getByText(count(catalog.materials.length), { exact: true })).toBeVisible();
+    const field = page.getByLabel(search.term!.label!, { exact: true });
+    await field.fill(catalog.materials[0]!.number);
+    await expect(page.getByText(count(1), { exact: true })).toBeVisible();
+    await field.fill('zzzz');
+    await expect(page.getByText(search.none!.title!, { exact: true })).toBeVisible();
+    await page.getByRole('button', { name: search.none!.reset! }).click();
+    await expect(page.getByText(count(catalog.materials.length), { exact: true })).toBeVisible();
+  });
+});

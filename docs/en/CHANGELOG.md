@@ -6,6 +6,10 @@ Format based on [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), versio
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-28
+
+Third release: English as the third language.
+
 ### Added
 - English as the third language of the app (US-022): devices set to English start in English; numbers and dates follow the English format rules. The texts have not yet been checked for technical accuracy (internally beta).
 - English version of the documents in `docs/en/` with the same file names, entry point in `README.en.md`. German remains the source.

@@ -4,6 +4,10 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionier
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-28
+
+Drittes Release: Englisch als dritte Sprache.
+
 ### Hinzugefügt
 - Englisch als dritte Sprache der App (US-022): Geräte mit englischer Sprache starten auf Englisch; Zahlen und Daten folgen den englischen Formatregeln. Die Texte sind noch nicht fachlich geprüft (intern Beta).
 - Englische Fassung der Dokumente unter `docs/en/` mit denselben Dateinamen, Einstieg in `README.en.md`. Das Deutsche bleibt die Quelle.
