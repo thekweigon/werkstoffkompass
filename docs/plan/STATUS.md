@@ -1,6 +1,6 @@
 # Projektstatus Werkstoffkompass
 
-Stand: 2026-12-21 · **Release 0.2.0 released** (Tag `v0.2.0`) · **Produktion: 0.2.0**, ausgeliefert vom Mac des PO am 2026-12-21, hinter Cloudflare Access (dauerhaft, Entscheidung PO); Prüfung PO am iPhone bestanden (Anmeldung, Katalog, Normsystem, Entsprechungen, Offline, Symbol) · Begleit-Repo `werkstoffkompass` mit Release v0.2.0 · GitHub Actions bleibt aus, Auslieferung vom Mac des PO per `scripts/deploy/deploy.sh` (`DEPLOY_BRANCH=main`)
+Stand: 2026-12-28 · **Release 0.3.0 released** (Tag `v0.3.0`, Englisch als dritte Sprache) · **Produktion: 0.3.0**, ausgeliefert vom Mac des PO am 2026-12-28, hinter Cloudflare Access (dauerhaft, Entscheidung PO); Handtest Englisch des PO am iPhone bestanden (`docs/releases/handtest-0.3.0.md`) · GitHub Actions bleibt aus, Auslieferung vom Mac des PO per `scripts/deploy/deploy.sh` (`DEPLOY_BRANCH=main`)
 
 Diese Datei ist die Sicht für den PO. Quelle der Wahrheit bleiben die Story-Dateien in `docs/stories/`, die Pläne in `docs/plan/` und die Prüfkette (`scripts/check.sh`, `scripts/trace.sh`).
 
@@ -17,7 +17,7 @@ Diese Datei ist die Sicht für den PO. Quelle der Wahrheit bleiben die Story-Dat
 | Story | Titel | Status | AK gesamt | AK mit Test | Nächster Schritt |
 |---|---|---|---|---|---|
 | US-004 | Sprache Deutsch und Französisch | released (0.2.0) | 11 | 11 | – |
-| US-022 | Englisch als dritte Sprache | fertig (AK und Handtest iPhone vom PO bestätigt, 2026-12-28); Nachbesserung Layout nach Prüflauf unter Linux (Branch `story/US-022-nachbesserung`) | 6 | 6 | PR der Nachbesserung, dann Release durch den PO |
+| US-022 | Englisch als dritte Sprache | released (0.3.0) | 6 | 6 | – |
 
 ## Daten
 
@@ -26,12 +26,12 @@ Diese Datei ist die Sicht für den PO. Quelle der Wahrheit bleiben die Story-Dat
 - Vergleichsbezeichnungen geprüft und Katalog für Release 1 freigegeben durch den PO (2026-12-09).
 - Handtest auf dem iPhone durch den PO bestanden (2026-12-09, Vorschau Stand 65c29fe); Nachtest nach den Review-Korrekturen bestanden (2026-12-09, Stand ee7d999).
 
-## Nächste Schritte nach Release 0.2.0
+## Nächste Schritte nach Release 0.3.0
 
 1. US-021 (Rauchtest hinter dem Zugangsschutz, Service Token) per /deliver umsetzen.
 2. Fehlende Prüfungen zu NFR-04 (keine fremden Hosts, kein Tracking, keine Cookies der App) als Story anlegen.
-3. VoiceOver-Handtest (Abschnitte 3 und 15) mit 0.2.0.
-4. Menschliche Prüfung Französisch (US-013).
+3. VoiceOver-Handtest (Abschnitte 3 und 15) mit der ausgelieferten Version.
+4. Menschliche Prüfung Französisch (US-013) und Englisch.
 5. US-018/US-019: offene AKs, sobald Actions wieder genutzt werden bzw. `trace.sh` Doku-/Handtest-AKs erfasst.
 
 ## Offene Entscheidungen und Aufgaben des PO

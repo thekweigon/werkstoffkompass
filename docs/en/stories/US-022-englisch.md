@@ -3,8 +3,9 @@ id: US-022
 titel: English as a third language
 feature: F-02
 prioritaet: soll
-status: fertig
+status: released
 nfr: [NFR-03, NFR-09, NFR-11]
+release: "0.3.0 (2026-12-28)"
 ---
 
 # US-022: English as a third language

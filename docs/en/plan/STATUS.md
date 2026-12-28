@@ -2,7 +2,7 @@
 
 > English version of [`docs/plan/STATUS.md`](../../plan/STATUS.md). The German file is the source.
 
-As of: 2026-12-21 · **Release 0.2.0 released** (tag `v0.2.0`) · **Production: 0.2.0**, delivered from the PO's Mac on 2026-12-21, behind Cloudflare Access (permanently, PO decision); PO check on the iPhone passed (sign-in, catalog, standards system, equivalents, offline, icon) · Companion repo `werkstoffkompass` with release v0.2.0 · GitHub Actions stays off, delivery from the PO's Mac via `scripts/deploy/deploy.sh` (`DEPLOY_BRANCH=main`)
+As of: 2026-12-28 · **Release 0.3.0 released** (tag `v0.3.0`, English as third language) · **Production: 0.3.0**, delivered from the PO's Mac on 2026-12-28, behind Cloudflare Access (permanently, PO decision); PO manual test of English on the iPhone passed (`docs/releases/handtest-0.3.0.md`) · GitHub Actions stays off, delivery from the PO's Mac via `scripts/deploy/deploy.sh` (`DEPLOY_BRANCH=main`)
 
 This file is the view for the PO. The source of truth remains the story files in `docs/stories/`, the plans in `docs/plan/` and the check chain (`scripts/check.sh`, `scripts/trace.sh`).
 
@@ -19,7 +19,7 @@ This file is the view for the PO. The source of truth remains the story files in
 | Story | Title | Status | AKs total | AKs with test | Next step |
 |---|---|---|---|---|---|
 | US-004 | Language German and French | released (0.2.0) | 11 | 11 | – |
-| US-022 | English as a third language | fertig (done; AKs and iPhone manual test confirmed by the PO, 2026-12-28) | 6 | 6 | release by the PO |
+| US-022 | English as a third language | released (0.3.0) | 6 | 6 | – |
 
 ## Data
 
@@ -28,12 +28,12 @@ This file is the view for the PO. The source of truth remains the story files in
 - Equivalent designations checked and catalog approved for Release 1 by the PO (2026-12-09).
 - Manual test on the iPhone passed by the PO (2026-12-09, preview version 65c29fe); retest after the review corrections passed (2026-12-09, version ee7d999).
 
-## Next steps after Release 0.2.0
+## Next steps after Release 0.3.0
 
 1. Implement US-021 (smoke test behind the access protection, service token) via /deliver.
 2. Create a story for the missing checks on NFR-04 (no third-party hosts, no tracking, no cookies set by the app).
-3. VoiceOver manual test (sections 3 and 15) with 0.2.0.
-4. Human review of the French texts (US-013).
+3. VoiceOver manual test (sections 3 and 15) with the delivered version.
+4. Human review of the French (US-013) and English texts.
 5. US-018/US-019: open AKs, once Actions are used again or `trace.sh` records docs and manual test AKs.
 
 ## Open decisions and tasks of the PO
