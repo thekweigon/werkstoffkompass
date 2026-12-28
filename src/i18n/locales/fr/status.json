@@ -1,0 +1,20 @@
+{
+  "loading": "Chargement du catalogue …",
+  "error": {
+    "title": "Le catalogue n'a pas pu être chargé.",
+    "network": "Veuillez vérifier la connexion et réessayer.",
+    "http": "Le serveur signale une erreur. Veuillez réessayer plus tard.",
+    "timeout": "Le chargement prend trop de temps. Veuillez vérifier la connexion et réessayer.",
+    "format": "Les données du catalogue sont erronées ou dans un format inconnu.",
+    "retry": "Réessayer"
+  },
+  "empty": {
+    "title": "Le catalogue est vide",
+    "hint": "Aucun matériau n'est encore enregistré."
+  },
+  "auth": {
+    "title": "Connexion requise",
+    "hint": "Veuillez vous connecter pour charger le catalogue.",
+    "action": "Se connecter"
+  }
+}

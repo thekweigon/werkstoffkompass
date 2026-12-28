@@ -1,0 +1,7 @@
+{
+  "schemaVersion": "2.0.0",
+  "catalogVersion": "2026-01-01",
+  "groups": [{ "id": "steel", "order": 1 }],
+  "sources": [],
+  "materials": []
+}

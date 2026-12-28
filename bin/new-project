@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Legt ein neues Projekt aus dieser Vorlage unter ${PROJECTS_DIR:-.}/<name> an (macOS und Linux).
+set -euo pipefail
+name="${1:?Aufruf: bin/new-project <projektname>}"
+src="$(cd "$(dirname "$0")/.." && pwd)"
+dst="${PROJECTS_DIR:-$PWD}/$name"
+[ -e "$dst" ] && { echo "$dst existiert bereits." >&2; exit 1; }
+if [ -z "$(git config user.name || true)" ] || [ -z "$(git config user.email || true)" ]; then
+  echo "Bitte zuerst die Git-Identität setzen (sie steht in jedem Commit):" >&2
+  echo '  git config --global user.name "Vorname Nachname"' >&2
+  echo '  git config --global user.email "<id>+<login>@users.noreply.github.com"' >&2
+  exit 1
+fi
+rsync -a --exclude .git --exclude .claude/worktrees --exclude 'docs/plan/US-*' "$src/" "$dst/"
+cd "$dst"
+tmp=$(mktemp)
+{ echo "# $name"; tail -n +2 README.md; } > "$tmp" && mv "$tmp" README.md
+git init -q && git add -A && git commit -qm "Projekt aus Software-Fabrik angelegt"
+echo "Angelegt: $dst"
+echo "Weiter:"
+echo "  1. docs/vision.md, docs/nfr.md, docs/quality-goals.md ausfüllen."
+echo "  2. Checkliste „Vor dem Start“ in README.md abarbeiten (Lizenz, Datenrechte, Sprachen)."
+echo "  3. docs/playbook-product-owner.md lesen, dann in Claude: /story …"

@@ -1,0 +1,10 @@
+{
+  "heading": "Équivalences dans d'autres normes",
+  "note": "Approximation sans garantie, aucune déclaration d'équivalence.",
+  "sameDesignation": {
+    "heading": "Autres matériaux avec la désignation {system} {value}"
+  },
+  "link": {
+    "label": "{number} {name}"
+  }
+}

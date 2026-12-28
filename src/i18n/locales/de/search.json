@@ -1,0 +1,24 @@
+{
+  "term": {
+    "label": "Suche",
+    "clear": "Suchfeld leeren"
+  },
+  "group": {
+    "label": "Werkstoffgruppe"
+  },
+  "element": {
+    "label": "Legierungselement",
+    "option": "{symbol} – {name}"
+  },
+  "system": {
+    "label": "Normsystem"
+  },
+  "all": "Alle",
+  "count_one": "{n} Treffer",
+  "count_other": "{n} Treffer",
+  "none": {
+    "title": "Keine Treffer",
+    "hint": "Kein Werkstoff passt zu Suche und Filtern.",
+    "reset": "Suche und Filter zurücksetzen"
+  }
+}

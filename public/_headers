@@ -1,0 +1,33 @@
+# Cloudflare Pages: HTTP response headers (ADR-0008). Copied unchanged to dist/ by Vite.
+# Content-Security-Policy must start with the meta CSP from vite.config.ts (checked in stage 40);
+# the header adds directives that only work as an HTTP header (frame-ancestors).
+# Cache-Control is set per path only (never in /*), because Cloudflare joins duplicate headers.
+
+/*
+  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; base-uri 'self'; worker-src 'self'; object-src 'none'; form-action 'self'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: no-referrer
+  Cross-Origin-Opener-Policy: same-origin
+  Permissions-Policy: accelerometer=(), autoplay=(), browsing-topics=(), camera=(), display-capture=(), geolocation=(), gyroscope=(), hid=(), magnetometer=(), microphone=(), midi=(), payment=(), serial=(), usb=(), xr-spatial-tracking=()
+
+# Hashed build output (Vite): cache for a year, never changes under the same name.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Entry points and data: always revalidate, so new releases and catalog changes arrive immediately.
+/
+  Cache-Control: no-cache
+/index.html
+  Cache-Control: no-cache
+/manifest.webmanifest
+  Cache-Control: no-cache
+# Service worker script: always revalidate so a new app version is found (ADR-0009, US-005/AK-7).
+/sw.js
+  Cache-Control: no-cache
+/data/*
+  Cache-Control: no-cache
+
+# Icons are not hashed: short cache.
+/icons/*
+  Cache-Control: public, max-age=86400

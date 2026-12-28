@@ -1,0 +1,31 @@
+@import 'tailwindcss';
+@import './styles/theme.css';
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    /* Native anchoring off: useScrollCompensation is the only compensation in all browsers (US-008/AK-2, ADR-0009). */
+    overflow-anchor: none;
+  }
+
+  body {
+    @apply bg-bg text-label font-sans text-body wrap-break-word;
+    min-height: 100dvh;
+    padding-top: env(safe-area-inset-top);
+    padding-right: env(safe-area-inset-right);
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-left: env(safe-area-inset-left);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  a,
+  button,
+  select,
+  input {
+    min-height: var(--spacing-tap);
+  }
+}

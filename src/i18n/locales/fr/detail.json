@@ -1,0 +1,31 @@
+{
+  "back": "Retour",
+  "meta": {
+    "heading": "Informations générales",
+    "number": "Numéro du matériau",
+    "name": "Désignation abrégée",
+    "group": "Groupe de matériaux",
+    "standard": "Norme"
+  },
+  "composition": {
+    "heading": "Composition",
+    "caption": "Éléments d'alliage avec teneur en % en masse",
+    "element": "Élément",
+    "name": "Nom",
+    "content": "Teneur (% en masse)"
+  },
+  "content": {
+    "balance": "reste"
+  },
+  "source": {
+    "heading": "Source",
+    "publisher": "Éditeur",
+    "license": "Licence",
+    "disclaimer": "Données de démonstration, sans garantie."
+  },
+  "notFound": {
+    "title": "Matériau introuvable",
+    "hint": "Aucun matériau du catalogue ne correspond à cette adresse.",
+    "toOverview": "Vers l'aperçu"
+  }
+}

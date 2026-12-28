@@ -1,0 +1,20 @@
+{
+  "appUpdate": {
+    "text": "Nouvelle version disponible",
+    "action": "Recharger maintenant"
+  },
+  "catalogUpdate": {
+    "text": "Nouvel état du catalogue disponible",
+    "action": "Afficher maintenant"
+  },
+  "check": {
+    "action": "Rechercher une mise à jour",
+    "checking": "Vérification …",
+    "current": "Le catalogue est à jour",
+    "updated": "Nouvel état du catalogue disponible",
+    "offline": "Pas de connexion",
+    "failed": "Erreur lors de la mise à jour",
+    "retry": "Réessayer",
+    "auth": "Connexion requise"
+  }
+}
