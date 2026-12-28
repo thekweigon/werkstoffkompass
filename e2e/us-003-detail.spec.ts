@@ -268,11 +268,34 @@ test.describe('detail (US-003)', () => {
     page,
   }) => {
     await page.goto('/');
-    const first = page.locator('main a[href^="#/material/"]').first();
-    await expect(first).toBeVisible();
+    await expect(page.locator('main a[href^="#/material/"]').first()).toBeVisible();
     expect(await page.evaluate(() => window.scrollY)).toBe(0);
-    await first.click();
+    // Tap an entry at a point that is visible right now. locator.click() would first scroll a partly hidden entry
+    // into view, and the test would then depend on the height of the header bar and of the content above the list.
+    const target = await page.evaluate(() => {
+      for (const a of document.querySelectorAll<HTMLAnchorElement>('main a[href^="#/material/"]')) {
+        const r = a.getBoundingClientRect();
+        const x = r.left + r.width / 2;
+        const y = (Math.max(r.top, 0) + Math.min(r.bottom, window.innerHeight)) / 2;
+        if (a.contains(document.elementFromPoint(x, y))) return { x, y };
+      }
+      return null;
+    });
+    expect(target, 'precondition: a list entry is visible without scrolling').not.toBeNull();
+    await page.evaluate(() => {
+      window.addEventListener(
+        'pointerdown',
+        () => ((window as unknown as { __yAtTap?: number }).__yAtTap = window.scrollY),
+        { capture: true, once: true },
+      );
+    });
+    await page.mouse.click(target!.x, target!.y);
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await expect(page.getByRole('button', { name: de.detail.back })).toBeVisible();
+    expect(
+      await page.evaluate(() => (window as unknown as { __yAtTap?: number }).__yAtTap),
+      'precondition: the overview was at the top when tapped',
+    ).toBe(0);
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
     await page.getByRole('button', { name: de.detail.back }).click();
