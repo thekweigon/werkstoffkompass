@@ -1,6 +1,6 @@
 # Projektstatus Werkstoffkompass
 
-Stand: 2026-12-21 · **Release 0.2.0 vorbereitet** auf Branch `claude/modest-allen-r07zk8` (Version 0.2.0, Changelog, Release Notes `docs/releases/0.2.0.md`; voller Prüflauf inkl. WebKit grün; Release-PR noch nicht angelegt, Merge durch den PO steht aus) · **Handtest Abschnitt 18 (US-020, inkl. 18.14/F-2) auf dem iPhone bestanden (2026-12-21)** · Produktion läuft weiter mit 0.1.0 (https://<projekt>.pages.dev, hinter Cloudflare Access, dauerhaft) · GitHub Actions bleibt aus, Auslieferung vom Mac des PO per `scripts/deploy/deploy.sh` (`DEPLOY_BRANCH=main`)
+Stand: 2026-12-21 · **Release 0.2.0 released** (Tag `v0.2.0`) · **Produktion: 0.2.0**, ausgeliefert vom Mac des PO am 2026-12-21, hinter Cloudflare Access (dauerhaft, Entscheidung PO); Prüfung PO am iPhone bestanden (Anmeldung, Katalog, Normsystem, Entsprechungen, Offline, Symbol) · Begleit-Repo `werkstoffkompass` mit Release v0.2.0 · GitHub Actions bleibt aus, Auslieferung vom Mac des PO per `scripts/deploy/deploy.sh` (`DEPLOY_BRANCH=main`)
 
 Diese Datei ist die Sicht für den PO. Quelle der Wahrheit bleiben die Story-Dateien in `docs/stories/`, die Pläne in `docs/plan/` und die Prüfkette (`scripts/check.sh`, `scripts/trace.sh`).
 
@@ -9,14 +9,15 @@ Diese Datei ist die Sicht für den PO. Quelle der Wahrheit bleiben die Story-Dat
 | Story | Titel | Status | AK gesamt | AK mit Test | Nächster Schritt |
 |---|---|---|---|---|---|
 | US-001 | Werkstoffübersicht | released (0.1.0) | 10 | 10 | – |
-| US-002 | Suchen und filtern | fertig (0.2.0); in 0.1.0 released | 15 | 15 | nach Merge `released` |
+| US-002 | Suchen und filtern | released (0.2.0) | 15 | 15 | – |
 | US-003 | Werkstoffdetails | released (0.1.0); Korrektur Zeilenumbruch (Handtest 6.7) | 11 | 11 | – (Nachtest 6.7 bestanden 2026-12-12) |
 
 ## F-02 Mehrsprachigkeit
 
 | Story | Titel | Status | AK gesamt | AK mit Test | Nächster Schritt |
 |---|---|---|---|---|---|
-| US-004 | Sprache Deutsch und Französisch | fertig (0.2.0); in 0.1.0 released | 11 | 11 | nach Merge `released` |
+| US-004 | Sprache Deutsch und Französisch | released (0.2.0) | 11 | 11 | – |
+| US-022 | Englisch als dritte Sprache | fertig (AK und Handtest iPhone vom PO bestätigt, 2026-12-28) | 6 | 6 | Release durch den PO |
 
 ## Daten
 
@@ -25,13 +26,13 @@ Diese Datei ist die Sicht für den PO. Quelle der Wahrheit bleiben die Story-Dat
 - Vergleichsbezeichnungen geprüft und Katalog für Release 1 freigegeben durch den PO (2026-12-09).
 - Handtest auf dem iPhone durch den PO bestanden (2026-12-09, Vorschau Stand 65c29fe); Nachtest nach den Review-Korrekturen bestanden (2026-12-09, Stand ee7d999).
 
-## Nächste Schritte Release 0.2.0
+## Nächste Schritte nach Release 0.2.0
 
-1. Release-PR `claude/modest-allen-r07zk8` nach `main` anlegen (Entwurf liegt vor), Freigabe 2 durch den PO.
-2. Merge durch den PO; Tag `v0.2.0` auf `main`.
-3. Auslieferung vom Mac (`DEPLOY_BRANCH=main scripts/deploy/deploy.sh`), Commit-Hash gegen den grünen Prüflauf vergleichen.
-4. Produktion prüfen (Anmeldung, Katalog, Offline, Symbol).
-5. Danach Stories `fertig` auf `released` setzen, US-021 (Rauchtest hinter dem Zugangsschutz) umsetzen, VoiceOver-Handtest (Abschnitte 3 und 15).
+1. US-021 (Rauchtest hinter dem Zugangsschutz, Service Token) per /deliver umsetzen.
+2. Fehlende Prüfungen zu NFR-04 (keine fremden Hosts, kein Tracking, keine Cookies der App) als Story anlegen.
+3. VoiceOver-Handtest (Abschnitte 3 und 15) mit 0.2.0.
+4. Menschliche Prüfung Französisch (US-013).
+5. US-018/US-019: offene AKs, sobald Actions wieder genutzt werden bzw. `trace.sh` Doku-/Handtest-AKs erfasst.
 
 ## Offene Entscheidungen und Aufgaben des PO
 
@@ -74,10 +75,10 @@ Vorgehen (Entscheidung PO, Punkt 5): Story für Story auf dem Arbeitsbranch, je 
 
 | Story | Titel | Status | AK gesamt | AK mit Test | Nächster Schritt |
 |---|---|---|---|---|---|
-| US-014 | Seitentitel je Ansicht | fertig (Review und Abnahme bestanden) | 9 | 9 | nach Merge `released` |
-| US-015 | Katalog zur Laufzeit prüfen | fertig (Review und Abnahme bestanden) | 9 | 9 | nach Merge `released` |
-| US-016 | Rückfall bei fehlenden Katalogtexten | fertig (Review und Abnahme bestanden) | 8 | 8 | nach Merge `released` |
-| US-017 | Pflegepunkte (Actions, Symbol, Kommentar) | fertig (Review und Abnahme bestanden) | 5 | 5 | nach Merge `released` |
+| US-014 | Seitentitel je Ansicht | released (0.2.0) | 9 | 9 | – |
+| US-015 | Katalog zur Laufzeit prüfen | released (0.2.0) | 9 | 9 | – |
+| US-016 | Rückfall bei fehlenden Katalogtexten | released (0.2.0) | 8 | 8 | – |
+| US-017 | Pflegepunkte (Actions, Symbol, Kommentar) | released (0.2.0) | 5 | 5 | – |
 | US-018 | Auslieferung per GitHub Actions und Wrangler (ADR-0010) | Workflow, Skripte und Guards umgesetzt (T1, T2); wartet auf funktionierende Actions | 17 | 13 | bleibt `in-arbeit`: erster Actions-Lauf (AK-9), Doku/Rückfall (AK-15 bis AK-17); nicht blockierend, siehe Entscheidungen |
 | US-019 | Prüfkette auf macOS, nie falsch grün | umgesetzt, Review bestanden, Mac-Handtest AK-7 bestanden (2026-12-12, 3225a8e) | 7 | 5 | bleibt `in-arbeit`: AK-6/AK-7 (Review, Mac-Handtest bestanden) noch nicht in `trace.sh` erfasst; nicht blockierend |
 | US-021 | Rauchtest hinter dem Zugangsschutz | geprüft (2026-12-15) | 6 | 0 | Umsetzung per /deliver; Service Token erst nach der Sperre (21.12.) |
@@ -86,16 +87,16 @@ Vorgehen (Entscheidung PO, Punkt 5): Story für Story auf dem Arbeitsbranch, je 
 
 | Story | Titel | Status | AK gesamt | AK mit Test | Nächster Schritt |
 |---|---|---|---|---|---|
-| US-005 | Offline-Gerüst | fertig (Review und Abnahme bestanden) | 8 | 8 | nach Merge `released` |
-| US-006 | Katalog offline verfügbar | fertig (Review und Abnahme bestanden) | 12 | 12 | nach Merge `released` |
-| US-007 | Katalogstand und Offline-Status | fertig (Review und Abnahme bestanden) | 9 | 9 | nach Merge `released` |
-| US-008 | Neuen Katalogstand und App-Version übernehmen | fertig (Review und Abnahme bestanden) | 11 | 11 | nach Merge `released` |
-| US-009 | Entsprechungen in anderen Normen | fertig (Review und Abnahme bestanden) | 12 | 12 | nach Merge `released` |
-| US-010 | Nach Normsystem filtern | fertig (Review und Abnahme bestanden) | 9 | 9 | nach Merge `released` |
+| US-005 | Offline-Gerüst | released (0.2.0) | 8 | 8 | – |
+| US-006 | Katalog offline verfügbar | released (0.2.0) | 12 | 12 | – |
+| US-007 | Katalogstand und Offline-Status | released (0.2.0) | 9 | 9 | – |
+| US-008 | Neuen Katalogstand und App-Version übernehmen | released (0.2.0) | 11 | 11 | – |
+| US-009 | Entsprechungen in anderen Normen | released (0.2.0) | 12 | 12 | – |
+| US-010 | Nach Normsystem filtern | released (0.2.0) | 9 | 9 | – |
 | US-011 | Zwei Werkstoffe vergleichen | zurückgestellt | 12 | 0 | – |
-| US-012 | Prüfliste Französisch | fertig (Mechanik, Prüfliste erzeugt) | 8 | 8 | menschliche Prüfung Französisch (Entscheidung PO) |
-| US-013 | Französisch nach Freigabe als geprüft | fertig (Mechanik, Review bestanden) | 6 | 6 | Abschluss nach menschlicher Prüfung |
-| US-020 | Anmeldung nötig erkennen (ADR-0012) | fertig (2026-12-15); Handtest H8 bestanden 2026-12-21, F-2 auf dem iPhone nicht reproduzierbar | 9 | 9 | nach Merge `released` |
+| US-012 | Prüfliste Französisch | released (0.2.0; Mechanik, Prüfliste erzeugt) | 8 | 8 | menschliche Prüfung Französisch (Entscheidung PO) |
+| US-013 | Französisch nach Freigabe als geprüft | released (0.2.0; Mechanik, Review bestanden) | 6 | 6 | Abschluss nach menschlicher Prüfung |
+| US-020 | Anmeldung nötig erkennen (ADR-0012) | released (0.2.0) | 9 | 9 | – |
 
 Doku (Changelog, Handtest-Liste, Bedienungsanleitung, README) für die Schritte 2–5 ist ergänzt.
 

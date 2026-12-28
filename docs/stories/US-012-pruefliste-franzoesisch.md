@@ -3,7 +3,7 @@ id: US-012
 titel: Prüfliste für die französischen Texte
 feature: F-02
 prioritaet: muss
-status: fertig
+status: released
 nfr: [NFR-09]
 ---
 

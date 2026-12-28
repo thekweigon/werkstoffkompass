@@ -3,7 +3,7 @@ id: US-007
 titel: Katalogstand und Offline-Status anzeigen
 feature: F-03
 prioritaet: soll
-status: fertig
+status: released
 nfr: [NFR-03, NFR-07, NFR-09]
 ---
 

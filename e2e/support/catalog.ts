@@ -9,7 +9,14 @@ export type CatalogFailMode = 'network' | 'http' | 'timeout' | 'format';
 
 /** Reads the delivered catalog so expectations are derived from data, not hard-coded (CLAUDE.md test rules). */
 export function readDeliveredCatalog(): {
-  materials: { id: string; number: string; group: string }[];
+  catalogVersion: string;
+  materials: {
+    id: string;
+    number: string;
+    name: string;
+    group: string;
+    composition: { element: string; max?: number }[];
+  }[];
 } {
   const file = resolve(process.cwd(), 'public/data/catalog.json');
   return JSON.parse(readFileSync(file, 'utf8')) as ReturnType<typeof readDeliveredCatalog>;

@@ -3,7 +3,7 @@ id: US-004
 titel: Sprache Deutsch und Französisch
 feature: F-02
 prioritaet: muss
-status: fertig
+status: released
 nfr: [NFR-03, NFR-09, NFR-11]
 release: "0.1.0 (2026-12-09); AK-11 mit 0.2.0"
 ---
@@ -13,7 +13,7 @@ release: "0.1.0 (2026-12-09); AK-11 mit 0.2.0"
 **Als** Facharbeiter **möchte ich** die App auf Deutsch oder Französisch nutzen, **damit** ich sie in meiner Sprache verstehe.
 
 ## Akzeptanzkriterien
-- **AK-1:** **Gegeben** noch keine Sprache wurde in der App gewählt und die Gerätesprache (`navigator.language`) hat das Präfix `fr` (z. B. `fr`, `fr-CH`, `fr-BE`), **wenn** ich die App zum ersten Mal öffne, **dann** erscheint sie auf Französisch; bei jeder anderen Gerätesprache auf Deutsch.
+- **AK-1:** **Gegeben** noch keine Sprache wurde in der App gewählt und die Gerätesprache (`navigator.language`) hat das Präfix `fr` (z. B. `fr`, `fr-CH`, `fr-BE`), **wenn** ich die App zum ersten Mal öffne, **dann** erscheint sie auf Französisch; bei jeder anderen Gerätesprache auf Deutsch (seit US-022: bei Präfix `en` auf Englisch).
 - **AK-2:** **Gegeben** die App ist geöffnet, **wenn** ich die Sprache in der App umstelle, **dann** wechseln alle sichtbaren Texte ohne Neuladen der Seite auf die gewählte Sprache.
 - **AK-3:** **Gegeben** eine Sprache ist gewählt, **wenn** Übersicht oder Detailansicht angezeigt werden, **dann** sind Oberflächentexte (einschließlich des Demodaten-Hinweises), Werkstoffgruppen und Elementnamen in dieser Sprache; Werkstoffnummer, Kurzname, Norm, Datenquelle und Vergleichsbezeichnungen bleiben unübersetzt.
 - **AK-4:** **Gegeben** eine Sprache ist gewählt, **wenn** Zahlen angezeigt werden (z. B. Gehalt, Trefferzahl), **dann** sind sie nach den Formatregeln der gewählten App-Sprache formatiert (nicht der Gerätesprache), z. B. Dezimalkomma „0,07“.

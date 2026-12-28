@@ -3,7 +3,7 @@ id: US-010
 titel: Nach Normsystem filtern
 feature: F-04
 prioritaet: soll
-status: fertig
+status: released
 nfr: [NFR-03, NFR-06, NFR-07, NFR-09]
 ---
 

@@ -77,7 +77,7 @@ beforeEach(() => {
 
 describe('OverviewStatus', () => {
   it('US-007/AK-1: shows the catalog date in the app language, not the device language', async () => {
-    vi.spyOn(window.navigator, 'languages', 'get').mockReturnValue(['en-US']);
+    vi.spyOn(window.navigator, 'languages', 'get').mockReturnValue(['it-IT']);
     setup(value(readyState));
     const lang = langs.includes('de') ? 'de' : langs[0]!;
     const expected = msg(lang, 'catalogVersion').replace(

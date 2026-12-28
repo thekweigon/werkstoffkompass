@@ -3,7 +3,7 @@ id: US-017
 titel: Pflegepunkte – Actions pinnen, maskierbares Symbol, Kommentar zur Kopfzeile
 feature: F-05
 prioritaet: kann
-status: fertig
+status: released
 nfr: [NFR-02, NFR-08]
 ---
 

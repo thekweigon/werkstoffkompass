@@ -80,11 +80,11 @@ Die Adresse eines Werkstoffs kannst du speichern oder weitergeben; sie öffnet d
 
 ## 7. Sprache wechseln
 
-Oben in der App steht der Umschalter „Sprache“ mit „Deutsch“ und „Français“. Tippe auf die gewünschte Sprache. Alle Texte wechseln sofort, auch Gruppen- und Elementnamen und die Zahlenschreibweise. Werkstoffnummer, Kurzname, Norm, Quelle und Vergleichsbezeichnungen bleiben unübersetzt.
+Oben in der App steht der Umschalter „Sprache“ mit „Deutsch“, „English“ und „Français“. Tippe auf die gewünschte Sprache. Alle Texte wechseln sofort, auch Gruppen- und Elementnamen und die Zahlenschreibweise. Werkstoffnummer, Kurzname, Norm, Quelle und Vergleichsbezeichnungen bleiben unübersetzt.
 
-Beim ersten Öffnen nimmt die App Französisch, wenn dein iPhone auf Französisch steht, sonst Deutsch. Deine Wahl wird gemerkt. Kann der Browser sie nicht speichern (z. B. im Privaten Modus), gilt sie nur, bis du die App schließt.
+Beim ersten Öffnen nimmt die App Französisch oder Englisch, wenn dein iPhone auf Französisch oder Englisch steht, sonst Deutsch. Deine Wahl wird gemerkt. Kann der Browser sie nicht speichern (z. B. im Privaten Modus), gilt sie nur, bis du die App schließt.
 
-Hinweis: Die französischen Texte sind noch nicht fachlich geprüft (Beta).
+Hinweis: Die französischen und englischen Texte sind noch nicht fachlich geprüft (Beta).
 
 ## 8. Dunkelmodus
 

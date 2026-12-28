@@ -1,6 +1,8 @@
 # Werkstoffkompass
 
-Mobile Nachschlage-App für Facharbeiter der Metallverarbeitung: genormte Werkstoffe (Stähle, nichtrostende Stähle, Aluminiumlegierungen) mit Norm, Vergleichsbezeichnungen und Legierungselementen samt Gehalt, durchsuchbar und filterbar, auf Deutsch und Französisch, barrierefrei. Release 1 ist eine statische Web-App (PWA) für das iPhone mit Demodaten. Vision: [docs/vision.md](docs/vision.md).
+**English:** [README.en.md](README.en.md) – the Material Compass and all project documents in English.
+
+Mobile Nachschlage-App für Facharbeiter der Metallverarbeitung: genormte Werkstoffe (Stähle, nichtrostende Stähle, Aluminiumlegierungen) mit Norm, Vergleichsbezeichnungen und Legierungselementen samt Gehalt, durchsuchbar und filterbar, auf Deutsch, Französisch und Englisch, barrierefrei. Release 1 ist eine statische Web-App (PWA) für das iPhone mit Demodaten. Vision: [docs/vision.md](docs/vision.md).
 
 Bedienung: [docs/manual/bedienung.md](docs/manual/bedienung.md)
 
@@ -163,7 +165,7 @@ Der Demokatalog (41 Werkstoffe) liegt in `public/data/catalog.json` und folgt de
 - Prüfen: `scripts/check.sh 26` (Schema und Datenregeln), `scripts/check.sh 25` (Übersetzungen der Elemente).
 
 ## Mehrsprachigkeit
-Deutsch ist die Quelle, Französisch ist Beta. Neue Sprache ohne Codeänderung (ADR-0003):
+Deutsch ist die Quelle, Französisch und Englisch sind Beta. Neue Sprache ohne Codeänderung (ADR-0003):
 1. Ordner `src/i18n/locales/<code>/` anlegen und die Dateien aus `de/` übersetzen (`common`, `overview`, `search`, `detail`, `status`, `language`, `catalog`).
 2. `meta.json` ergänzen: `{ "code": "<code>", "nativeName": "...", "status": "beta", "source": false }`.
 3. Lock-Dateien erzeugen: `node scripts/check.d/lib/i18n-check.mjs --update-lock <code>`.

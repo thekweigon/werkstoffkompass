@@ -1,0 +1,20 @@
+{
+  "appUpdate": {
+    "text": "New version available",
+    "action": "Reload now"
+  },
+  "catalogUpdate": {
+    "text": "New catalog version available",
+    "action": "Show now"
+  },
+  "check": {
+    "action": "Check for updates",
+    "checking": "Checking …",
+    "current": "Catalog is up to date",
+    "updated": "New catalog version available",
+    "offline": "No connection",
+    "failed": "Update failed",
+    "retry": "Try again",
+    "auth": "Sign-in required"
+  }
+}

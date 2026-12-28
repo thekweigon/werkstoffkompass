@@ -13,7 +13,7 @@ interface Tree {
 function readJson<T>(file: string): T {
   return JSON.parse(readFileSync(resolve(process.cwd(), file), 'utf8')) as T;
 }
-type Lang = 'de' | 'fr';
+type Lang = 'de' | 'fr' | 'en';
 const NAMESPACES = readdirSync(resolve(process.cwd(), 'src/i18n/locales/de')).filter((f) =>
   f.endsWith('.json'),
 );
@@ -66,7 +66,6 @@ const expectations: [string, Lang][] = [
   ['fr-BE', 'fr'],
   ['fr-FR', 'fr'],
   ['de-DE', 'de'],
-  ['en-US', 'de'],
   ['it-IT', 'de'],
 ];
 for (const [locale, expected] of expectations) {
@@ -266,7 +265,7 @@ test.describe('unknown stored value', () => {
   for (const [locale, expected] of [
     ['fr-CH', 'fr'],
     ['de-DE', 'de'],
-    ['en-US', 'de'],
+    ['it-IT', 'de'],
   ] as [string, Lang][]) {
     test(`US-004/AK-9: unknown stored value with device ${locale} follows the device rule`, async ({
       browser,
@@ -300,8 +299,9 @@ test.describe('device language en-US (number format follows the app language)', 
       const m = catalog.materials.find((x) => x.composition.some((c) => c.max === 0.07))!;
       const idx = m.composition.findIndex((c) => c.max === 0.07);
       await open(page, detailHash(m));
-      if (l === 'fr')
-        await switcher(page).getByRole('button', { name: fr.meta.nativeName }).click();
+      await switcher(page, 'en')
+        .getByRole('button', { name: L(l).meta.nativeName })
+        .click();
       const cell = page.getByRole('table').locator('tbody tr').nth(idx).locator('td').last();
       await expect(cell).toContainText('≤ 0,07');
       expect(await cell.innerText()).not.toContain('0.07');
@@ -351,7 +351,7 @@ test.describe('switcher on every view (AK-10)', () => {
           await go(page);
           const group = switcher(page, l);
           await expect(group).toBeVisible();
-          for (const code of ['de', 'fr'] as const) {
+          for (const code of ['de', 'fr', 'en'] as const) {
             const btn = group.getByRole('button', { name: L(code).meta.nativeName });
             await expect(btn).toBeVisible();
             const box = (await btn.boundingBox())!;

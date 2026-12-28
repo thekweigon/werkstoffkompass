@@ -3,6 +3,7 @@ import { expectNoA11yViolations } from './support/a11y';
 import { failCatalog, serveCatalog } from './support/catalog';
 import {
   LANGS,
+  type Lang,
   catalogLinePrefix,
   dateLine,
   expectedCatalogLine,
@@ -23,7 +24,7 @@ import { forceWideFont, horizontalOverflow } from './support/wide-font';
 // The offline cases (AK-3, AK-4 and the hint in AK-7/AK-8) live in e2e/offline-us-007.spec.ts.
 // Expected texts come from the locale files, the date from Intl and the catalog data, never hard-coded.
 // The device language is deliberately NOT German: the status line must follow the app language (AK-1).
-test.use({ locale: 'en-US' });
+test.use({ locale: 'it-IT' });
 
 /** NFR-10: a loading catalog gives up within 10 s; the loading state is checked well before that. */
 const LOADING_VISIBLE_MS = 5000;
@@ -37,7 +38,7 @@ const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 const listLinks = (page: Page) => page.locator('main a[href^="#/material/"]');
 
-async function openReady(page: Page, lang: 'de' | 'fr' = 'de') {
+async function openReady(page: Page, lang: Lang = 'de') {
   await page.goto('/');
   await expect(listLinks(page)).toHaveCount(delivered.materials.length);
   if (lang !== 'de') await selectLanguage(page, lang);
@@ -45,7 +46,7 @@ async function openReady(page: Page, lang: 'de' | 'fr' = 'de') {
 
 test.describe('US-007 status line: date and language', () => {
   for (const lang of LANGS) {
-    test(`US-007/AK-1: status line shows the catalog date in the app language (${lang}), device language en-US`, async ({
+    test(`US-007/AK-1: status line shows the catalog date in the app language (${lang}), device language it-IT`, async ({
       page,
     }) => {
       await openReady(page, lang);
@@ -53,9 +54,9 @@ test.describe('US-007 status line: date and language', () => {
       await expect(line).toBeVisible();
       const expected = expectedCatalogLine(lang, delivered.catalogVersion);
       expect(await textOf(line)).toBe(expected);
-      // not the device format (en-US: "December 9, 2026")
+      // not the device format (it-IT: "9 dicembre 2026")
       const device = norm(
-        new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' }).format(
+        new Intl.DateTimeFormat('it-IT', { dateStyle: 'long', timeZone: 'UTC' }).format(
           new Date(`${delivered.catalogVersion}T00:00:00Z`),
         ),
       );
@@ -68,7 +69,7 @@ test.describe('US-007 status line: date and language', () => {
     test(`US-007/AK-1: the date is the delivered day, independent of the device time zone (${timezoneId})`, async ({
       browser,
     }) => {
-      const context = await browser.newContext({ locale: 'en-US', timezoneId });
+      const context = await browser.newContext({ locale: 'it-IT', timezoneId });
       const page = await context.newPage();
       await page.goto('/');
       await expect(listLinks(page)).toHaveCount(delivered.materials.length);

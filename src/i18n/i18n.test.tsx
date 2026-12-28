@@ -70,10 +70,17 @@ describe('resolveInitialLanguage (US-004/AK-1, AK-9)', () => {
     },
   );
 
-  it.each(['en-US', 'it', 'de-AT', ''])(
+  it.each(['it-IT', 'it', 'de-AT', ''])(
     'US-004/AK-1: device language "%s" starts in the source language',
     (tag) => {
       expect(resolveInitialLanguage(null, [tag], reg)).toBe(reg.sourceLanguage);
+    },
+  );
+
+  it.each(['en', 'en-US', 'en-GB'])(
+    'US-022/AK-1: device language "%s" starts in English',
+    (tag) => {
+      expect(resolveInitialLanguage(null, [tag], reg)).toBe('en');
     },
   );
 
@@ -88,7 +95,7 @@ describe('resolveInitialLanguage (US-004/AK-1, AK-9)', () => {
 
   it('US-004/AK-9: an unknown stored value falls back to the device rule', () => {
     expect(resolveInitialLanguage('xx', ['fr-CH'], reg)).toBe('fr');
-    expect(resolveInitialLanguage('xx', ['en-US'], reg)).toBe(reg.sourceLanguage);
+    expect(resolveInitialLanguage('xx', ['it-IT'], reg)).toBe(reg.sourceLanguage);
   });
 });
 
@@ -102,14 +109,23 @@ describe('I18nProvider', () => {
     );
   });
 
-  it('US-004/AK-1: first start on an en-US device shows the source language', () => {
-    setDeviceLanguages(['en-US']);
+  it('US-004/AK-1: first start on an it-IT device shows the source language', () => {
+    setDeviceLanguages(['it-IT']);
     renderWithProviders(<Probe />);
     expect(screen.getByTestId('lang')).toHaveTextContent(defaultRegistry.sourceLanguage);
   });
 
-  it('US-004/AK-5, AK-2: html lang follows the language and the switch needs no reload', async () => {
+  it('US-022/AK-1: first start on an en-US device shows English and sets html lang', () => {
     setDeviceLanguages(['en-US']);
+    renderWithProviders(<Probe />);
+    expect(document.documentElement.lang).toBe('en');
+    expect(screen.getByTestId('skip')).toHaveTextContent(
+      defaultRegistry.messages.en?.common?.['app.skipToContent'] ?? '',
+    );
+  });
+
+  it('US-004/AK-5, AK-2: html lang follows the language and the switch needs no reload', async () => {
+    setDeviceLanguages(['it-IT']);
     renderWithProviders(<Probe />);
     const fr = defaultRegistry.languages.find((l) => l.code === 'fr');
     expect(document.documentElement.lang).toBe(defaultRegistry.sourceLanguage);

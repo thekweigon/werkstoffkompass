@@ -3,7 +3,7 @@ id: US-008
 titel: Neuen Katalogstand und neue App-Version übernehmen
 feature: F-03
 prioritaet: soll
-status: fertig
+status: released
 nfr: [NFR-03, NFR-07, NFR-09, NFR-10, NFR-13]
 ---
 

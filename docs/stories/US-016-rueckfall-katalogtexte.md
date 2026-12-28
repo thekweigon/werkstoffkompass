@@ -3,7 +3,7 @@ id: US-016
 titel: Einheitlicher Rückfall bei fehlenden Katalogtexten
 feature: F-05
 prioritaet: soll
-status: fertig
+status: released
 nfr: [NFR-03, NFR-09]
 ---
 

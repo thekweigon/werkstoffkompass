@@ -1,0 +1,31 @@
+{
+  "back": "Back",
+  "meta": {
+    "heading": "General information",
+    "number": "Material number",
+    "name": "Short name",
+    "group": "Material group",
+    "standard": "Standard"
+  },
+  "composition": {
+    "heading": "Composition",
+    "caption": "Alloying elements with content in % by mass",
+    "element": "Element",
+    "name": "Name",
+    "content": "Content (% by mass)"
+  },
+  "content": {
+    "balance": "balance"
+  },
+  "source": {
+    "heading": "Source",
+    "publisher": "Publisher",
+    "license": "License",
+    "disclaimer": "Demo data without guarantee."
+  },
+  "notFound": {
+    "title": "Material not found",
+    "hint": "There is no material in the catalog for this address.",
+    "toOverview": "To the overview"
+  }
+}

@@ -14,6 +14,7 @@ const views = [
 for (const [lang, locale] of [
   ['de', 'de-DE'],
   ['fr', 'fr-FR'],
+  ['en', 'en-US'],
 ] as const) {
   test.describe(`header overflow (${lang})`, () => {
     test.use({ locale });

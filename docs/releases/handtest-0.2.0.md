@@ -182,6 +182,20 @@ Vorschau 0.2.0-rc.1 (Commit `7a6c492`), iPhone, Homescreen-App und Safari; Sitzu
 
 Ergebnis: Abschnitt 18 bestanden (PO, 2026-12-21). Offen bleibt nur VoiceOver Abschnitt 15 (nach dem Release, Entscheidung PO 2026-12-10).
 
+## Produktion 0.2.0 (2026-12-21)
+
+Auslieferung vom Mac des PO um 16:56 aus Tag `v0.2.0`, hinter Cloudflare Access. Prüfung PO am iPhone:
+
+| Prüfpunkt | Ergebnis |
+|---|---|
+| Anmeldung, neue Version übernommen | ✅ |
+| „Katalogstand“ und Filter „Normsystem“ sichtbar (Version 0.2.0 erkennbar) | ✅ |
+| Suche „1.4“, Werkstoff mit Entsprechungen und Hinweis „Näherung ohne Gewähr“ | ✅ |
+| Offline: Homescreen-App im Flugmodus zeigt „Offline – gespeicherter Stand“, Liste nutzbar | ✅ (im zweiten Durchgang nach erneutem Öffnen mit Netz) |
+| Kompass-Symbol auf dem Home-Bildschirm | ✅ |
+
+Ergebnis: Produktion 0.2.0 bestanden (PO, 2026-12-21).
+
 ## 17. Bekannte Grenze
 
 Zur Kenntnis, kein Prüfpunkt.

@@ -1,0 +1,24 @@
+{
+  "term": {
+    "label": "Search",
+    "clear": "Clear search field"
+  },
+  "group": {
+    "label": "Material group"
+  },
+  "element": {
+    "label": "Alloying element",
+    "option": "{symbol} – {name}"
+  },
+  "system": {
+    "label": "Standards system"
+  },
+  "all": "All",
+  "count_one": "{n} result",
+  "count_other": "{n} results",
+  "none": {
+    "title": "No results",
+    "hint": "No material matches the search and filters.",
+    "reset": "Reset search and filters"
+  }
+}

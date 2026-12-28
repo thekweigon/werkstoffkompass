@@ -58,6 +58,7 @@ function rightEdge(page: Page, selector: string): Promise<number> {
 for (const [lang, locale] of [
   ['de', 'de-DE'],
   ['fr', 'fr-FR'],
+  ['en', 'en-US'],
 ] as const) {
   test.describe(`word wrap (${lang})`, () => {
     test.use({ locale });

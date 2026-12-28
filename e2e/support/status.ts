@@ -12,8 +12,8 @@ export const readText = (file: string): string =>
   readFileSync(resolve(process.cwd(), file), 'utf8');
 export const readJson = <T>(file: string): T => JSON.parse(readText(file)) as T;
 
-export type Lang = 'de' | 'fr';
-export const LANGS: Lang[] = ['de', 'fr'];
+export type Lang = 'de' | 'fr' | 'en';
+export const LANGS: Lang[] = ['de', 'fr', 'en'];
 
 /** NBSP (U+00A0) and narrow NBSP (U+202F) become a plain space, runs of whitespace collapse. */
 export const norm = (s: string | null | undefined): string =>

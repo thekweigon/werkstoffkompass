@@ -4,6 +4,13 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionier
 
 ## [Unreleased]
 
+### Hinzugefügt
+- Englisch als dritte Sprache der App (US-022): Geräte mit englischer Sprache starten auf Englisch; Zahlen und Daten folgen den englischen Formatregeln. Die Texte sind noch nicht fachlich geprüft (intern Beta).
+- Englische Fassung der Dokumente unter `docs/en/` mit denselben Dateinamen, Einstieg in `README.en.md`. Das Deutsche bleibt die Quelle.
+
+### Geändert
+- Einheits- und E2E-Tests laufen standardmäßig mit deutscher Gerätesprache; die Kopfzeile hat auch zweizeilig eine ganzzahlige Höhe (US-022).
+
 ## [0.2.0] - 2026-12-21
 
 Zweites Release. Es enthält alles aus dem Release-Kandidaten `0.2.0-rc.1` (siehe unten) plus die Änderungen seither. Handtest Abschnitt 18 („Anmeldung nötig“, US-020) wurde am 2026-12-21 auf dem iPhone bestanden.

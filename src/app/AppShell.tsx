@@ -8,6 +8,7 @@ import { useI18n } from '../i18n';
 // if title (basis 8 em) and switcher fit on one line, the title is centered only in the space next to the
 // switcher, not over the whole bar; otherwise the title takes the first line and the switcher wraps below it,
 // right-aligned. Either way the page never scrolls horizontally (320 px, 200 % text).
+// leading-6 keeps the bar height at whole pixels when the title has its own line (three languages, US-022).
 // The title is not a heading; each page owns its h1.
 export function AppShell({ children }: { children: ReactNode }) {
   const { t } = useI18n();
@@ -21,7 +22,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         className="@container sticky top-0 z-10 border-b border-separator bg-surface px-4 py-1"
       >
         <div className="flex flex-wrap items-center justify-center gap-x-2 @min-[34em]:grid @min-[34em]:grid-cols-[1fr_auto_1fr]">
-          <p className="min-w-0 flex-[1_1_8em] text-center text-headline font-semibold wrap-break-word @min-[34em]:col-start-2 @min-[34em]:flex-none">
+          <p className="min-w-0 flex-[1_1_8em] text-center text-headline leading-6 font-semibold wrap-break-word @min-[34em]:col-start-2 @min-[34em]:flex-none">
             {t('common:app.title')}
           </p>
           <div className="ml-auto @min-[34em]:col-start-3 @min-[34em]:justify-self-end">

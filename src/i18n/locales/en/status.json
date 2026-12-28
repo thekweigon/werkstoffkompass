@@ -1,0 +1,20 @@
+{
+  "loading": "Loading catalog …",
+  "error": {
+    "title": "The catalog could not be loaded.",
+    "network": "Please check your connection and try again.",
+    "http": "The server reports an error. Please try again later.",
+    "timeout": "Loading is taking too long. Please check your connection and try again.",
+    "format": "The catalog data is faulty or in an unknown format.",
+    "retry": "Try again"
+  },
+  "empty": {
+    "title": "The catalog is empty",
+    "hint": "No materials have been added yet."
+  },
+  "auth": {
+    "title": "Sign-in required",
+    "hint": "Please sign in to load the catalog.",
+    "action": "Sign in"
+  }
+}

@@ -3,7 +3,7 @@ id: US-005
 titel: Offline-Gerüst – App startet ohne Netz
 feature: F-03
 prioritaet: muss
-status: fertig
+status: released
 nfr: [NFR-05, NFR-08, NFR-12]
 ---
 
