@@ -4,11 +4,12 @@ import { useI18n } from '../../i18n';
 import { formatContent } from '../../i18n/format';
 
 const CELL = 'px-2 py-2 text-left align-top wrap-break-word min-[375px]:px-4';
-// Below 375 px the name column gives up right padding, so that "Molybdenum" stays unbroken at 320 px (US-022).
-// The content column keeps its own left padding, so the two columns stay apart.
-const CELL_NAME = 'py-2 pr-1 pl-2 text-left align-top wrap-break-word min-[375px]:px-4';
-// The symbol column holds 1-2 characters, so it keeps the narrow padding at every width.
-const CELL_SYMBOL = 'px-2 py-2 text-left align-top wrap-break-word';
+// Below 375 px the symbol and name columns use narrower padding, so that at 320 px neither the column header
+// "Element" nor the name "Molybdenum" breaks inside the word (US-022).
+// The content column keeps its own left padding, so the columns stay apart.
+const CELL_NAME = 'py-2 pr-1 pl-1.5 text-left align-top wrap-break-word min-[375px]:px-4';
+// The symbol column holds 1-2 characters, so it keeps narrow padding at every width.
+const CELL_SYMBOL = 'py-2 pr-0 pl-1.5 text-left align-top wrap-break-word min-[375px]:px-2';
 
 /**
  * A range "min – max" may only break after the dash, never inside a number; signs stay with their number.
@@ -27,9 +28,10 @@ export function CompositionTable({ material }: { material: Material }) {
       <caption className="sr-only">{t('detail:composition.caption')}</caption>
       <thead>
         <tr className="border-b border-separator text-footnote text-label-secondary">
-          {/* Fixed layout with percentage widths (symbol 20 %, name 42 %, content 38 %): the table can
-              never overflow, whatever the text size. Words break inside the word only if they exceed their column. */}
-          <th scope="col" className={`${CELL_SYMBOL} w-[20%]`}>
+          {/* Fixed layout with percentage widths (symbol 20 %, name 42 %, content 38 %;
+              below 375 px symbol 21 %, name 41 %): the table can never overflow, whatever the text size.
+              Words break inside the word only if they exceed their column. */}
+          <th scope="col" className={`${CELL_SYMBOL} w-[21%] min-[375px]:w-[20%]`}>
             {t('detail:composition.element')}
           </th>
           <th scope="col" className={CELL_NAME}>
