@@ -72,3 +72,16 @@ describe('buildPrecacheManifest (US-005/AK-6, AK-8)', () => {
     expect(buildPrecacheManifest(catalogChanged, fakeHash).version).toBe(base);
   });
 });
+
+describe('buildPrecacheManifest and the build id (US-023/AK-9)', () => {
+  const app = [file('index.html', '<html>'), file('assets/index-1.js')];
+  const withId = (commit: string) => [...app, file('build-id.json', commit)];
+
+  it('US-023/AK-9: build-id.json is not precached and does not change the version', () => {
+    const a = buildPrecacheManifest(withId('a'.repeat(40)), fakeHash);
+    const b = buildPrecacheManifest(withId('b'.repeat(40)), fakeHash);
+    expect(a.files).not.toContain('build-id.json');
+    expect(b).toEqual(a);
+    expect(a).toEqual(buildPrecacheManifest(app, fakeHash));
+  });
+});

@@ -4,6 +4,14 @@
 
 **For** skilled workers in the metalworking industry **who**, on the move at the machine or in the workshop, need to know quickly what defines a material, the Material Compass **is a** mobile reference app **that** displays standardized metal alloys with their metadata and alloying elements including content in a clear, searchable and filterable way. **Unlike** standard sheets, reference table books or desktop databases, **it offers** quick help directly on the smartphone, multilingual and accessible.
 
+## Project closure (PO decision, 2026-12-29)
+
+The Material Compass is complete. It is **not developed any further** and now serves only as the **companion repository to the book**. The last state is release 0.3.1 (closure); after that the repositories are archived (read-only).
+
+- **Production:** remains reachable for the time being, **frozen** on release 0.3.0 behind the access protection. Nothing is delivered any more.
+- **Open stories** (US-011, US-018, US-019, US-021) are deferred. The goals and extensions below describe the state at closure and are no longer pursued.
+- **Languages:** German (source), French and English; French and English remain “beta” (not checked for subject-matter accuracy by a human).
+
 ## Goals
 - Display materials from a stored catalog in an overview.
 - Search and filter materials.

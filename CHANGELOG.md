@@ -2,7 +2,18 @@
 
 Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
-## [Unreleased]
+Mit 0.3.1 ist das Projekt abgeschlossen; weitere Releases sind nicht geplant.
+
+## [0.3.1] - 2026-12-29
+
+Abschluss-Release. Es wird nicht ausgeliefert; die Produktion bleibt auf 0.3.0.
+
+### Geändert
+- Auslieferung vom Mac abgesichert (US-023, ADR-0013): Der Build erhält eine Kennung (`build-id.json`). `deploy.sh` lädt nur einen Build hoch, der zum ausgecheckten Stand passt, für die Produktion nur den aktuellen `main` von GitHub (neue Einstellung `DEPLOY_MAIN_URL`). Neue Anleitung [Auslieferung vom Mac](docs/manual/auslieferung-mac.md); die Hosting-Doku beschreibt den heutigen Weg.
+
+### Projektabschluss
+- Der Werkstoffkompass wird nicht weiterentwickelt und bleibt nur als Begleit-Repo zum Buch erhalten; danach ist das Repository archiviert (nur lesbar).
+- Die offenen Stories US-011, US-018, US-019 und US-021 sind zurückgestellt. Englisch und Französisch bleiben Beta.
 
 ## [0.3.0] - 2026-12-28
 

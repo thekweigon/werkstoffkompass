@@ -1,8 +1,12 @@
 # Hosting auf Cloudflare Pages einrichten
 
+> **Projektabschluss (2026-12-29):** Es wird nicht mehr ausgeliefert; die Produktion bleibt eingefroren auf Release 0.3.0. Diese Anleitung bleibt als Dokumentation des letzten Stands erhalten.
+
 Für Klaus (Product Owner). Dauer: ca. 15 Minuten, einmalig. Grundlage: ADR-0008. Cloudflare baut die App selbst aus dem GitHub-Repository und veröffentlicht sie unter `https://<projekt>.pages.dev`. Kosten: keine.
 
 Hinweis: Cloudflare ändert Menünamen und Anordnung gelegentlich. Die Namen unten stammen aus ADR-0008 und wurden nicht an deinem Konto geprüft. Weichen sie ab, suche den sinngemäß gleichen Punkt.
+
+**Ausliefern:** Die App wird heute per direktem Upload ausgeliefert, nicht mehr von Cloudflare aus GitHub gebaut; wie das geht, steht in [Auslieferung vom Mac](auslieferung-mac.md). Die Abschnitte 2 und 3 unten beschreiben die frühere Git-Verbindung.
 
 **Zugang:** Produktion und Vorschauen sind dauerhaft durch Cloudflare Access geschützt (ADR-0012, Entscheidung PO, 2026-12-21); nur eingeladene Personen erreichen die App, siehe Abschnitt „Datenschutz, Einladungen und Zugriffsprotokolle“.
 
@@ -83,7 +87,11 @@ Offen und zu prüfen: Ob für diesen kleinen Kreis weitere Pflichten gelten (z. 
 Dauerhaft korrigieren: einen Revert-Pull-Request auf `main` anlegen lassen, sonst überschreibt der nächste Merge das Rollback.
 
 ## Wann geht ein Release live?
-Sobald der Release-Pull-Request nach `main` gemergt ist (Freigabe 2), baut Cloudflare automatisch neu. Die Prüfkette in GitHub Actions deployt nicht und braucht kein Cloudflare-Secret.
+Ein Merge nach `main` (Freigabe 2) allein bringt noch nichts in die Produktion.
+- **Solange GitHub Actions pausiert sind:** Du lieferst nach dem Merge selbst vom Mac aus, Schritt für Schritt nach [Auslieferung vom Mac](auslieferung-mac.md).
+- **Sobald GitHub Actions wieder laufen:** Der Job `deploy` liefert den geprüften Build aus (ADR-0010).
+
+**Notweg ohne Actions:** Du lieferst mit `scripts/deploy/deploy.sh` nach [Auslieferung vom Mac](auslieferung-mac.md) aus. Eine Prüfkette auf dem Mac ist dafür nicht nötig (US-019 ist offen): Ausgeliefert wird derselbe Stand (Tree), der im Release-Pull-Request unter Linux mit `scripts/check.sh` grün geprüft wurde, und die Prüfungen von `deploy.sh` auf dem Mac stellen sicher, dass in die Produktion genau der Stand von `main` geht. Liefere nicht mit anderen Befehlen direkt aus und lege keinen Schlüssel im Repository ab.
 
 ## Abgelaufene Sitzung: Verhalten der App (US-020)
 Hinter dem Zugangsschutz (ADR-0012) gilt eine Anmeldung höchstens bis zum Ende der eingestellten Sitzungsdauer (1 Monat) oder bis du sie im Dashboard widerrufst (Zero Trust › Benutzer › Sitzungen widerrufen). Die App reagiert so:

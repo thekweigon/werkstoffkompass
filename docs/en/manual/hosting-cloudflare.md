@@ -2,9 +2,13 @@
 
 > English version of [`docs/manual/hosting-cloudflare.md`](../../manual/hosting-cloudflare.md). The German file is the source.
 
+> **Project closure (2026-12-29):** Nothing is delivered any more; production stays frozen on release 0.3.0. This guide is kept as documentation of the final state.
+
 For Klaus (product owner). Duration: about 15 minutes, one time only. Basis: ADR-0008. Cloudflare builds the app itself from the GitHub repository and publishes it at `https://<projekt>.pages.dev`. Cost: none.
 
 Note: Cloudflare occasionally changes menu names and layout. The names below come from ADR-0008 and were not checked against your account. If they differ, look for the item with the same meaning.
+
+**Delivering:** Today the app is delivered by direct upload, no longer built from GitHub by Cloudflare; how to do that is described in [Delivery from the Mac](auslieferung-mac.md). Sections 2 and 3 below describe the earlier Git connection.
 
 **Access:** Production and previews are permanently protected by Cloudflare Access (ADR-0012, PO decision, 2026-12-21); only invited people reach the app, see the section “Privacy, invitations and access logs”.
 
@@ -85,7 +89,11 @@ Open and to be checked: It has not been checked whether further obligations appl
 Permanent correction: have a revert pull request to `main` created, otherwise the next merge overwrites the rollback.
 
 ## When does a release go live?
-As soon as the release pull request has been merged into `main` (Approval 2), Cloudflare automatically rebuilds. The check chain in GitHub Actions does not deploy and does not need a Cloudflare secret.
+A merge into `main` (Approval 2) alone does not bring anything into production yet.
+- **As long as GitHub Actions are paused:** After the merge you deliver from the Mac yourself, step by step according to [Delivery from the Mac](auslieferung-mac.md).
+- **As soon as GitHub Actions run again:** The job `deploy` delivers the checked build (ADR-0010).
+
+**Emergency route without Actions:** You deliver with `scripts/deploy/deploy.sh` according to [Delivery from the Mac](auslieferung-mac.md). A check chain on the Mac is not necessary for this (US-019 is open): What is delivered is the same state (tree) that was checked green with `scripts/check.sh` under Linux in the release pull request, and the checks of `deploy.sh` on the Mac ensure that exactly the state of `main` goes into production. Do not deliver directly with other commands and do not put any key into the repository.
 
 ## Expired session: behavior of the app (US-020)
 Behind the access protection (ADR-0012), a sign-in is valid at most until the end of the configured session duration (1 month) or until you revoke it in the dashboard (Zero Trust › Users › Revoke sessions). The app reacts like this:

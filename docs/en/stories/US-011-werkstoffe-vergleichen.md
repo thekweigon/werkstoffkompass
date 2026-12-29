@@ -3,7 +3,7 @@ id: US-011
 titel: Compare two materials side by side
 feature: F-04
 prioritaet: kann
-status: neu
+status: zurueckgestellt
 nfr: [NFR-03, NFR-07, NFR-08, NFR-09, NFR-12]
 ---
 
@@ -33,3 +33,4 @@ nfr: [NFR-03, NFR-07, NFR-08, NFR-09, NFR-12]
 - Not included: comparison of more than two materials, rating (“better/worse”), calculation of equivalents.
 - ADR-0004: add route `compare` (named only).
 - Working method (lesson from release 1): preview and manual test on the iPhone: comparison of a steel with an aluminum (many elements on one side only), 320 px width, 200% text size, VoiceOver, back navigation.
+- **Project closure (PO decision, 2026-12-29):** The Material Compass is not developed any further and remains only the companion repository to the book. The story is not implemented any further; status `zurueckgestellt` (deferred).

@@ -2,6 +2,14 @@
 
 **Für** Facharbeiter in der metallverarbeitenden Industrie, **die** unterwegs an der Maschine oder in der Werkstatt schnell wissen müssen, was einen Werkstoff ausmacht, **ist** der Werkstoffkompass **eine** mobile Nachschlage-App, **die** genormte Metall-Legierungen mit ihren Metadaten und Legierungselementen samt Gehalt übersichtlich, durchsuchbar und filterbar anzeigt. **Anders als** Normblätter, Tabellenbücher oder Desktop-Datenbanken **bietet sie** schnelle Hilfe direkt auf dem Smartphone, mehrsprachig und barrierefrei.
 
+## Projektabschluss (Entscheidung PO, 2026-12-29)
+
+Der Werkstoffkompass ist abgeschlossen. Er wird **nicht weiterentwickelt** und dient nur noch als **Begleit-Repo zum Buch**. Der letzte Stand ist Release 0.3.1 (Abschluss); danach werden die Repositories archiviert (nur noch lesbar).
+
+- **Produktion:** bleibt vorläufig **eingefroren** auf Release 0.3.0 hinter dem Zugangsschutz erreichbar. Es wird nichts mehr ausgeliefert.
+- **Offene Stories** (US-011, US-018, US-019, US-021) sind zurückgestellt. Die Ziele und Erweiterungen unten beschreiben den Stand bei Abschluss und werden nicht mehr verfolgt.
+- **Sprachen:** Deutsch (Quelle), Französisch und Englisch; Französisch und Englisch bleiben „Beta“ (nicht von einem Menschen fachlich geprüft).
+
 ## Ziele
 - Werkstoffe aus einem hinterlegten Katalog in einer Übersicht anzeigen.
 - Werkstoffe suchen und filtern.

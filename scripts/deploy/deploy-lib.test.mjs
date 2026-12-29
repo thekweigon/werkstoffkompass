@@ -10,32 +10,14 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isProduction, parseDeployOutput, parseProjectSubdomain } from './deploy-lib.mjs';
+import {
+  calls, DEPLOY_OUTPUT, LIST_OUTPUT, makeRepo, runDeploy as runDeployIn, writeDist,
+} from './test-support.mjs';
 
 const run = promisify(execFile);
 const here = fileURLToPath(new URL('.', import.meta.url));
 const root = resolve(here, '../..');
-const deploySh = join(here, 'deploy.sh');
 const smokeSh = join(here, 'smoke.sh');
-
-// Recorded-style samples (Wrangler 4.x output shape; the first real run confirms them, see ADR-0010).
-const DEPLOY_OUTPUT = [
-  '▲ [WARNING] Warning: Your working directory is a git repo and has uncommitted changes',
-  '✨ Success! Uploaded 12 files (3 already uploaded) (1.23 sec)',
-  '',
-  '✨ Uploading _headers',
-  '🌎 Deploying...',
-  '✨ Deployment complete! Take a peek over at https://1a2b3c4d.example-project.pages.dev',
-  '✨ Deployment alias URL: https://feature-x.example-project.pages.dev',
-].join('\n');
-const LIST_OUTPUT = [
-  '┌──────────────────┬────────────────────────────┬──────────────┬───────────────┐',
-  '│ Project Name     │ Project Domains            │ Git Provider │ Last Modified │',
-  '├──────────────────┼────────────────────────────┼──────────────┼───────────────┤',
-  '│ other-project    │ other-project.pages.dev    │ No           │ 2 days ago    │',
-  '├──────────────────┼────────────────────────────┼──────────────┼───────────────┤',
-  '│ example-project  │ example-project.pages.dev  │ Yes          │ 1 day ago     │',
-  '└──────────────────┴────────────────────────────┴──────────────┴───────────────┘',
-].join('\n');
 
 function tempDir(name) {
   return mkdtempSync(join(tmpdir(), `us018-${name}-`));
@@ -85,57 +67,24 @@ test('US-018/AK-12: parseProjectSubdomain reports a suffixed subdomain as is, an
 
 // ---------------------------------------------------------------- deploy.sh with a Wrangler stand-in
 
-/** Creates a fake wrangler plus a dist stub; returns paths. The fake logs every call and never touches the network. */
+// US-023: deploy.sh runs as a copy inside a temporary repository with a matching build id (test-support.mjs),
+// here as a GitHub Actions run (GITHUB_SHA = HEAD of that repository).
 function fakeEnvironment({ list = LIST_OUTPUT, deployOutput = DEPLOY_OUTPUT } = {}) {
-  const dir = tempDir('deploy');
-  const dist = join(dir, 'dist');
-  mkdirSync(dist);
-  writeFileSync(join(dist, 'index.html'), '<!doctype html>');
-  writeFileSync(join(dir, 'list.txt'), list);
-  writeFileSync(join(dir, 'deploy.txt'), deployOutput);
-  const log = join(dir, 'calls.log');
-  const bin = join(dir, 'wrangler');
-  writeFileSync(
-    bin,
-    `#!/usr/bin/env bash
-echo "$*" >>"${log}"
-case "$1 $2 $3" in
-  "pages project list") cat "${join(dir, 'list.txt')}" ;;
-  "pages project create") echo "created" ;;
-  "pages deploy "*) cat "${join(dir, 'deploy.txt')}" ;;
-  *) echo "unexpected call: $*" >&2; exit 9 ;;
-esac
-`,
-  );
-  chmodSync(bin, 0o755);
-  return { dir, dist, log, bin, output: join(dir, 'out.txt'), summary: join(dir, 'summary.md') };
+  const env = makeRepo({ list, deployOutput });
+  writeDist(env, { commit: env.head() });
+  return env;
 }
 
-async function runDeploy(env, overrides = {}) {
-  const base = {
-    PATH: process.env.PATH,
-    HOME: process.env.HOME,
-    CLOUDFLARE_API_TOKEN: 'secret-token-value-1234',
-    CLOUDFLARE_ACCOUNT_ID: 'secret-account-id-5678',
-    PAGES_PROJECT: 'example-project',
-    DEPLOY_BRANCH: 'feature/x',
-    WRANGLER_BIN: env.bin,
+function runDeploy(env, overrides = {}) {
+  return runDeployIn(env, {
+    GITHUB_ACTIONS: 'true',
+    GITHUB_SHA: env.head(),
     DEPLOY_DIST: env.dist,
-    GITHUB_SHA: '0123456789abcdef0123456789abcdef01234567',
     GITHUB_OUTPUT: env.output,
     GITHUB_STEP_SUMMARY: env.summary,
-  };
-  const merged = { ...base, ...overrides };
-  for (const k of Object.keys(merged)) if (merged[k] === undefined) delete merged[k];
-  try {
-    const r = await run('bash', [deploySh], { cwd: root, env: merged });
-    return { code: 0, stdout: r.stdout, stderr: r.stderr };
-  } catch (e) {
-    return { code: e.code, stdout: e.stdout ?? '', stderr: e.stderr ?? '' };
-  }
+    ...overrides,
+  });
 }
-
-const calls = (env) => (existsSync(env.log) ? readFileSync(env.log, 'utf8').trim().split('\n') : []);
 
 test('US-018/AK-13: missing secret aborts before any Wrangler call, naming the variable but never a value', async () => {
   for (const missing of ['CLOUDFLARE_API_TOKEN', 'CLOUDFLARE_ACCOUNT_ID']) {
@@ -198,7 +147,7 @@ test('US-018/AK-2, AK-3: production uploads the artifact with branch main and th
   assert.match(deploy, new RegExp(`pages deploy ${env.dist} `));
   assert.match(deploy, /--project-name example-project /);
   assert.match(deploy, /--branch main /);
-  assert.match(deploy, /--commit-hash 0123456789abcdef0123456789abcdef01234567/);
+  assert.match(deploy, new RegExp(`--commit-hash ${env.head()}`));
   rmSync(env.dir, { recursive: true, force: true });
 });
 

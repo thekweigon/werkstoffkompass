@@ -4,7 +4,18 @@
 
 Format based on [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), versioning based on [SemVer](https://semver.org/lang/de/).
 
-## [Unreleased]
+The project is complete with 0.3.1; no further releases are planned.
+
+## [0.3.1] - 2026-12-29
+
+Closure release. It is not delivered; production stays on 0.3.0.
+
+### Changed
+- Delivery from the Mac secured (US-023, ADR-0013): the build gets an identifier (`build-id.json`). `deploy.sh` uploads only a build that matches the checked-out commit, and for production only the current `main` from GitHub (new setting `DEPLOY_MAIN_URL`). New guide [Delivery from the Mac](manual/auslieferung-mac.md); the hosting documentation describes the way it is done today.
+
+### Project closure
+- The Material Compass is not developed further and is kept only as the companion repo to the book; the repository is then archived (read-only).
+- The open stories US-011, US-018, US-019 and US-021 are deferred. English and French stay beta.
 
 ## [0.3.0] - 2026-12-28
 

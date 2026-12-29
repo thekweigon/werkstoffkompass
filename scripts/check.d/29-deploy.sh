@@ -1,10 +1,15 @@
 #!/usr/bin/env bash
 # Stage 29: delivery tooling (ADR-0010, US-018), offline: self-test of scripts/deploy (deploy.sh with a Wrangler
-# stand-in, smoke.sh against a local test server), exact Wrangler version, lockfile, executable scripts.
+# stand-in and temporary repositories, build id, smoke.sh against a local test server), exact Wrangler version,
+# lockfile, executable scripts, manual for the delivery from the Mac (US-023).
 source "$(dirname "$0")/lib/common.sh"
 [ -d scripts/deploy ] || skip "kein scripts/deploy"
-node --test --test-reporter=dot scripts/deploy/deploy-lib.test.mjs >/dev/null 2>&1 \
-  || { node --test scripts/deploy/deploy-lib.test.mjs; fail "Selbsttest der Auslieferungsskripte fehlgeschlagen"; }
+tests=(scripts/deploy/deploy-lib.test.mjs scripts/deploy/build-id.test.mjs scripts/deploy/deploy-sh.test.mjs
+  scripts/check.d/lib/delivery-manual-check.test.mjs)
+node --test --test-reporter=dot "${tests[@]}" >/dev/null 2>&1 \
+  || { node --test "${tests[@]}"; fail "Selbsttest der Auslieferungsskripte fehlgeschlagen"; }
+run_expect "Anleitung Auslieferung in Ordnung" "Anleitung Auslieferung vom Mac fehlerhaft" \
+  node scripts/check.d/lib/delivery-manual-check.mjs
 node -e "
   const p = JSON.parse(require('fs').readFileSync('scripts/deploy/package.json', 'utf8'));
   const v = (p.dependencies || {}).wrangler;

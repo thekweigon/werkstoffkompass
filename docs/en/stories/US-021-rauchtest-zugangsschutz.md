@@ -3,7 +3,7 @@ id: US-021
 titel: Smoke test behind access protection
 feature: F-05
 prioritaet: soll
-status: geprueft
+status: zurueckgestellt
 nfr: [NFR-08]
 ---
 
@@ -33,3 +33,4 @@ Evidence for all AKs: self-test under `scripts/deploy/` against the local test s
 - Until the token exists, the PO checks the address in the signed-in browser and notes this in the delivery report (ADR-0012).
 - PO decision (2026-12-15): AK-5 and AK-6 adopted.
 - INVEST: independent of the app (only `scripts/deploy/`), small; size S.
+- **Project closure (PO decision, 2026-12-29):** The Material Compass is not developed any further and remains only the companion repository to the book. The story is not implemented any further; status `zurueckgestellt` (deferred).
