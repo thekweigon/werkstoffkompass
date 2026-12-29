@@ -3,7 +3,7 @@ id: US-011
 titel: Zwei Werkstoffe nebeneinander vergleichen
 feature: F-04
 prioritaet: kann
-status: neu
+status: zurueckgestellt
 nfr: [NFR-03, NFR-07, NFR-08, NFR-09, NFR-12]
 ---
 
@@ -31,3 +31,4 @@ nfr: [NFR-03, NFR-07, NFR-08, NFR-09, NFR-12]
 - Nicht enthalten: Vergleich von mehr als zwei Werkstoffen, Bewertung („besser/schlechter“), Berechnung von Äquivalenten.
 - ADR-0004: Route `compare` ergänzen (nur benannt).
 - Arbeitsweise (Lehre Release 1): Vorschau und iPhone-Handtest: Vergleich eines Stahls mit einem Aluminium (viele Elemente nur auf einer Seite), 320 px Breite, 200 % Textgröße, VoiceOver, Zurück-Navigation.
+- **Projektabschluss (Entscheidung PO, 2026-12-29):** Der Werkstoffkompass wird nicht weiterentwickelt und bleibt nur Begleit-Repo zum Buch. Die Story wird nicht weiter umgesetzt; Status `zurueckgestellt`.

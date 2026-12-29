@@ -3,7 +3,7 @@ id: US-019
 titel: Prüfkette läuft auf macOS und meldet nie falsch grün
 feature: F-05
 prioritaet: muss
-status: in-arbeit
+status: zurueckgestellt
 nfr: [NFR-07, NFR-08]
 ---
 
@@ -33,3 +33,4 @@ Befund vom 2026-12-12 (Prüflauf auf dem Mac des PO): Stufe 15 (`scripts/check.d
 - Hinweise an den Architekten: ADR-0006 nennt Guards G1–G10, real sind es G1–G15.
 - **Handtest AK-7 (PO, 2026-12-12):** Erster Mac-Lauf auf 4ed5bcb: Stufe 16 rot (Selbsttest deckte stillen Leerlauf der Prüfskripte über den Symlink `/var` → `/private/var` auf; behoben in 3225a8e). Zweiter Mac-Lauf auf 3225a8e: alle Stufen vollständig gelaufen, nur `50-e2e.sh` rot mit 21 Tests, alle aus der Ausnahmeliste im README; Unit-Tests 455/455 grün. Der Test `us-004-header-overflow` (320 px, 120 % Text) schwankt auf dem Mac zwischen de und fr. **AK-7 erfüllt.**
 - Bezug: ADR-0006 (Prüfkette), ADR-0010/ADR-0011 (Auslieferung, Rückfall vom Mac), Qualitätsziel 1 (ausgeliefert wird nur Geprüftes).
+- **Projektabschluss (Entscheidung PO, 2026-12-29):** Der Werkstoffkompass wird nicht weiterentwickelt und bleibt nur Begleit-Repo zum Buch. Die Story wird nicht weiter umgesetzt; Status `zurueckgestellt`.

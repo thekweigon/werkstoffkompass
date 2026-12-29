@@ -1,9 +1,15 @@
 import { createHash } from 'node:crypto';
-import { appendFileSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { appendFileSync, readdirSync, readFileSync, realpathSync, statSync } from 'node:fs';
 import { join, relative, resolve, sep } from 'node:path';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { build, defineConfig, type Plugin, type ResolvedConfig } from 'vite';
+import {
+  BUILD_ID_FILE,
+  formatBuildId,
+  gitRunner,
+  readGitState,
+} from './scripts/deploy/build-id.mjs';
 import { buildPrecacheManifest } from './src/sw/precache.ts';
 
 // Must stay a prefix of the CSP header in public/_headers (stage 40, ADR-0008).
@@ -24,6 +30,28 @@ function cspMetaPlugin(): Plugin {
           injectTo: 'head-prepend',
         },
       ];
+    },
+  };
+}
+
+// Build only: dist/build-id.json tells deploy.sh which commit this build belongs to (ADR-0013, US-023).
+function buildIdPlugin(): Plugin {
+  let root: string;
+  return {
+    name: 'werkstoffkompass-build-id',
+    apply: 'build',
+    configResolved(resolved) {
+      root = realpathSync(resolved.root);
+    },
+    generateBundle() {
+      const { version } = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')) as {
+        version: string;
+      };
+      this.emitFile({
+        type: 'asset',
+        fileName: BUILD_ID_FILE,
+        source: formatBuildId({ ...readGitState(gitRunner(root), root), version }),
+      });
     },
   };
 }
@@ -88,5 +116,5 @@ function serviceWorkerPlugin(): Plugin {
 
 export default defineConfig({
   base: './',
-  plugins: [react(), tailwindcss(), cspMetaPlugin(), serviceWorkerPlugin()],
+  plugins: [react(), tailwindcss(), cspMetaPlugin(), buildIdPlugin(), serviceWorkerPlugin()],
 });

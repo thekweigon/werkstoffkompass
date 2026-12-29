@@ -97,6 +97,20 @@ describe('classify (US-005/AK-1, AK-2, AK-8)', () => {
     expect(classify(get('https://app.example/kompass/sw.js'), scope, files)).toBe('passthrough');
   });
 
+  it('US-023/AK-6: a direct navigation to build-id.json reaches the network, not the shell', () => {
+    for (const url of ['build-id.json', 'build-id.json?x=1#/y']) {
+      expect(classify(get(`${scope}${url}`, 'navigate'), scope, files)).toBe('passthrough');
+    }
+  });
+
+  it('US-023/AK-6: a fetch of build-id.json is passthrough, even if it were listed', () => {
+    for (const mode of ['cors', 'no-cors', 'same-origin']) {
+      const request = get(`${scope}build-id.json`, mode);
+      expect(classify(request, scope, files)).toBe('passthrough');
+      expect(classify(request, scope, [...files, 'build-id.json'])).toBe('passthrough');
+    }
+  });
+
   it('US-005/AK-8: requests outside the scope are not intercepted', () => {
     expect(classify(get('https://app.example/other/', 'navigate'), scope, files)).toBe(
       'passthrough',

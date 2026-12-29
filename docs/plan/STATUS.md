@@ -1,6 +1,6 @@
 # Projektstatus Werkstoffkompass
 
-Stand: 2026-12-28 · **Release 0.3.0 released** (Tag `v0.3.0`, Englisch als dritte Sprache) · **Produktion: 0.3.0**, ausgeliefert vom Mac des PO am 2026-12-28, hinter Cloudflare Access (dauerhaft, Entscheidung PO); Handtest Englisch des PO am iPhone bestanden (`docs/releases/handtest-0.3.0.md`) · GitHub Actions bleibt aus, Auslieferung vom Mac des PO per `scripts/deploy/deploy.sh` (`DEPLOY_BRANCH=main`)
+Stand: 2026-12-29 · **Projekt abgeschlossen** (Entscheidung PO: nur noch Begleit-Repo zum Buch, keine Weiterentwicklung) · **Release 0.3.1** (Abschluss, nicht ausgeliefert) · Release 0.3.0 (Tag `v0.3.0`, Englisch als dritte Sprache) · **Produktion: 0.3.0, eingefroren**, ausgeliefert vom Mac des PO am 2026-12-28, hinter Cloudflare Access (dauerhaft, Entscheidung PO); Handtest Englisch des PO am iPhone bestanden (`docs/releases/handtest-0.3.0.md`) · GitHub Actions bleibt aus, Auslieferung vom Mac des PO per `scripts/deploy/deploy.sh` (`DEPLOY_BRANCH=main`)
 
 Diese Datei ist die Sicht für den PO. Quelle der Wahrheit bleiben die Story-Dateien in `docs/stories/`, die Pläne in `docs/plan/` und die Prüfkette (`scripts/check.sh`, `scripts/trace.sh`).
 
@@ -26,13 +26,15 @@ Diese Datei ist die Sicht für den PO. Quelle der Wahrheit bleiben die Story-Dat
 - Vergleichsbezeichnungen geprüft und Katalog für Release 1 freigegeben durch den PO (2026-12-09).
 - Handtest auf dem iPhone durch den PO bestanden (2026-12-09, Vorschau Stand 65c29fe); Nachtest nach den Review-Korrekturen bestanden (2026-12-09, Stand ee7d999).
 
-## Nächste Schritte nach Release 0.3.0
+## Projektabschluss (2026-12-29)
 
-1. US-021 (Rauchtest hinter dem Zugangsschutz, Service Token) per /deliver umsetzen.
-2. Fehlende Prüfungen zu NFR-04 (keine fremden Hosts, kein Tracking, keine Cookies der App) als Story anlegen.
-3. VoiceOver-Handtest (Abschnitte 3 und 15) mit der ausgelieferten Version.
-4. Menschliche Prüfung Französisch (US-013) und Englisch.
-5. US-018/US-019: offene AKs, sobald Actions wieder genutzt werden bzw. `trace.sh` Doku-/Handtest-AKs erfasst.
+Entscheidung PO: Der Werkstoffkompass wird nicht weiterentwickelt und bleibt nur Begleit-Repo zum Buch. Das Repository wird nach Release 0.3.1 archiviert (nur lesbar).
+
+1. Offene Stories zurückgestellt: US-011, US-018, US-019, US-021. US-023 `fertig` (Handtest AK-7 entfällt, weil nicht mehr ausgeliefert wird).
+2. Abschluss-Release 0.3.1: US-023 und Abschlussvermerk, mit englischen Fassungen; wird nicht ausgeliefert.
+3. Die Produktion bleibt vorläufig eingefroren auf 0.3.0 hinter dem Zugangsschutz.
+
+Nicht mehr verfolgt: NFR-04-Prüfungen, VoiceOver-Handtest, menschliche Prüfung Französisch und Englisch.
 
 ## Offene Entscheidungen und Aufgaben des PO
 
@@ -79,9 +81,10 @@ Vorgehen (Entscheidung PO, Punkt 5): Story für Story auf dem Arbeitsbranch, je 
 | US-015 | Katalog zur Laufzeit prüfen | released (0.2.0) | 9 | 9 | – |
 | US-016 | Rückfall bei fehlenden Katalogtexten | released (0.2.0) | 8 | 8 | – |
 | US-017 | Pflegepunkte (Actions, Symbol, Kommentar) | released (0.2.0) | 5 | 5 | – |
-| US-018 | Auslieferung per GitHub Actions und Wrangler (ADR-0010) | Workflow, Skripte und Guards umgesetzt (T1, T2); wartet auf funktionierende Actions | 17 | 13 | bleibt `in-arbeit`: erster Actions-Lauf (AK-9), Doku/Rückfall (AK-15 bis AK-17); nicht blockierend, siehe Entscheidungen |
-| US-019 | Prüfkette auf macOS, nie falsch grün | umgesetzt, Review bestanden, Mac-Handtest AK-7 bestanden (2026-12-12, 3225a8e) | 7 | 5 | bleibt `in-arbeit`: AK-6/AK-7 (Review, Mac-Handtest bestanden) noch nicht in `trace.sh` erfasst; nicht blockierend |
-| US-021 | Rauchtest hinter dem Zugangsschutz | geprüft (2026-12-15) | 6 | 0 | Umsetzung per /deliver; Service Token erst nach der Sperre (21.12.) |
+| US-018 | Auslieferung per GitHub Actions und Wrangler (ADR-0010) | zurückgestellt (Projektabschluss 2026-12-29) | 17 | 13 | – |
+| US-019 | Prüfkette auf macOS, nie falsch grün | zurückgestellt (Projektabschluss 2026-12-29) | 7 | 5 | – |
+| US-021 | Rauchtest hinter dem Zugangsschutz | zurückgestellt (Projektabschluss 2026-12-29) | 6 | 0 | – |
+| US-023 | Auslieferung vom Mac absichern (ADR-0013) | fertig (Handtest AK-7 entfällt, Projektabschluss 2026-12-29) | 13 | 13 | – |
 
 ### F-03 Offline, F-04 Entsprechungen, Prüfung Französisch (Schritte 2–6)
 
@@ -93,7 +96,7 @@ Vorgehen (Entscheidung PO, Punkt 5): Story für Story auf dem Arbeitsbranch, je 
 | US-008 | Neuen Katalogstand und App-Version übernehmen | released (0.2.0) | 11 | 11 | – |
 | US-009 | Entsprechungen in anderen Normen | released (0.2.0) | 12 | 12 | – |
 | US-010 | Nach Normsystem filtern | released (0.2.0) | 9 | 9 | – |
-| US-011 | Zwei Werkstoffe vergleichen | zurückgestellt | 12 | 0 | – |
+| US-011 | Zwei Werkstoffe vergleichen | zurückgestellt (Projektabschluss 2026-12-29) | 12 | 0 | – |
 | US-012 | Prüfliste Französisch | released (0.2.0; Mechanik, Prüfliste erzeugt) | 8 | 8 | menschliche Prüfung Französisch (Entscheidung PO) |
 | US-013 | Französisch nach Freigabe als geprüft | released (0.2.0; Mechanik, Review bestanden) | 6 | 6 | Abschluss nach menschlicher Prüfung |
 | US-020 | Anmeldung nötig erkennen (ADR-0012) | released (0.2.0) | 9 | 9 | – |

@@ -356,9 +356,11 @@ Without a saved catalog, the overview or detail view shows the message “Anmeld
 
 `dist/` contains `index.html`, hashed JS/CSS, `manifest.webmanifest`, icons, `data/catalog.json` and `_headers` (security and cache headers for Cloudflare Pages; stage 40 checks that the CSP matches the meta CSP). All paths are relative (`base: './'`), so they are independent of the hosting path. HTTPS is a prerequisite for the home screen app.
 
+From US-023 additionally `dist/build-id.json` (build ID: commit, version, changed yes/no; not precached, ADR-0013, section 7.2).
+
 From release 2 additionally `dist/sw.js` (unhashed, root, `Cache-Control: no-cache`) with an embedded list of the files to be kept available and a version identifier. On the device: Cache Storage `wk-app-<version>` (app shell) and IndexedDB `werkstoffkompass` (catalog). Every preview address is a separate origin with its own storage. E2E offline tests run against a test server of our own (`e2e/support/app-server.ts`) that delivers `dist/` with the headers from `dist/_headers`.
 
-### 7.1 Delivery via GitHub Actions (ADR-0010, accepted 2026-12-10, being implemented as US-018)
+### 7.1 Delivery via GitHub Actions (ADR-0010, accepted 2026-12-10; US-018 deferred, project closure 2026-12-29)
 > **Accepted, not implemented yet.** Approval 1 by the PO on 2026-12-10; applies after implementation (plan `docs/plan/hosting-actions.md`, story US-018). Until then, the table above describes the target state according to ADR-0008; in fact, Cloudflare has not been delivering since the Git connection failed.
 
 | Environment | Delivery (proposed) | Purpose |
@@ -382,7 +384,7 @@ flowchart LR
 Unchanged: content of `dist/` including `_headers`, hash routing, cache rules. New: an API key with an expiration date (only “Cloudflare Pages – Edit”) as a repository secret, only in the delivery step.
 
 #### 7.1.1 Interim solution: delivery from the cloud working environment (ADR-0011, accepted 2026-12-10)
-> **Proposed, not approved.** Applies only after Approval 1 by the PO and only as long as GitHub Actions do not run (finding of 2026-12-10). Ends at the latest with the first successful delivery via Actions; then 7.1 applies again.
+> **Accepted (Approval 1 by the PO, 2026-12-10).** Applies only as long as GitHub Actions do not run (finding of 2026-12-10). Ends at the latest with the first successful delivery via Actions; then 7.1 applies again.
 
 In the cloud session, the supervisor runs `scripts/deploy/gate.sh` (complete check chain as in CI, gate log per tree hash with a checksum of `dist/`). It then calls `scripts/deploy/deploy-local.sh --branch <branch>`. The script checks for a clean tree, the log, `dist/` and `HEAD == origin/<branch>` and then uses the same `deploy.sh` and `smoke.sh` as the workflow. The environment's proxy inserts the API key as a network secret for `api.cloudflare.com`; the agent and the repository do not see it. Preview: working branch, same alias address. Production: after the merge (Approval 2) and additionally only after explicit confirmation by the PO in the chat, with `--branch main`.
 
@@ -397,6 +399,68 @@ flowchart LR
   CF --> PREV["Preview working branch"]
   CF -- "only after confirmation by PO" --> PROD["Production main"]
 ```
+
+### 7.2 Delivery from the Mac: only matching builds (ADR-0013, accepted 2026-12-28, implemented as US-023)
+As long as GitHub Actions are paused, the PO delivers from the Mac after the merge into `main` (Approval 2), step by step according to `docs/manual/auslieferung-mac.md`. This is at the same time the only documented emergency path without Actions (replaces `wrangler login` with a direct `wrangler pages deploy` from ADR-0010). `deploy.sh` never builds itself. It checks the finished build in `dist/` against the checked-out state and, for production, additionally against `main` from GitHub. The same checks apply in the job `deploy` (GitHub Actions); there `GITHUB_SHA = HEAD` replaces the comparison with GitHub.
+
+| Building block | Task |
+|---|---|
+| `scripts/deploy/build-id.mjs` | the only module for the format and check of the build ID (`formatBuildId`, `parseBuildId`, `readGitState`), Node built-ins only; used by the build plugin and by `deploy.sh` |
+| Build plugin in `vite.config.ts` | writes `dist/build-id.json` during `npm run build` (`{"commit":…,"version":…,"dirty":…}`, without timestamp, path or names); never fails because Git is missing (`commit: null`) |
+| `src/sw/precache.ts` | excludes `build-id.json` from the list of precached files; the version identifier in `sw.js` stays the same as long as no app file changes (ADR-0009, change of 2026-12-28) |
+| `scripts/deploy/deploy.sh` + `deploy-lib.mjs` | checks before every call of Wrangler (diagram), summary “state, target, comparison”, `--commit-hash` = checked `HEAD` |
+| `docs/manual/auslieferung-mac.md` | manual in eight fixed sections; stage 29 checks the structure, the mandatory commands and that neither a key nor a real repository address is in it |
+
+Setting: `DEPLOY_MAIN_URL` as an environment variable on the Mac (once in `~/.zshrc`, SSH address of the repository on GitHub). The repository only contains the placeholder `git@github.com:<owner>/<repo>.git`. If the variable is missing, production aborts; previews do not need it.
+
+```mermaid
+flowchart LR
+  GH[("GitHub<br/>main")] -- "git pull --ff-only<br/>$DEPLOY_MAIN_URL main" --> K["Clone on the Mac"]
+  MIR[("local mirror<br/>(arrives with a delay)")] -. "not for the delivery" .-> K
+  K -- "npm run build" --> D[("dist/ with<br/>build-id.json")]
+  D --> S["scripts/deploy/deploy.sh<br/>checks without an emergency exit"]
+  GH -- "git ls-remote<br/>refs/heads/main" --> S
+  S -- "everything matches" --> CF["Cloudflare Pages<br/>Direct Upload"]
+  S -- "deviation" --> X["Abort,<br/>nothing uploaded"]
+```
+
+Runtime view of the checks in `deploy.sh` (messages M1 to M8 and summary Z according to plan `docs/plan/US-023.md`, section 4):
+
+```mermaid
+flowchart TD
+  S["deploy.sh"] --> A{"Secrets, DEPLOY_BRANCH,<br/>Wrangler, dist/index.html"}
+  A -- missing --> X1["Abort (as in US-018)"]
+  A --> G{"git present and<br/>project folder = repository root?"}
+  G -- no --> X2["Abort M3: not a Git repository"]
+  G --> H{"HEAD = 40 hex?"}
+  H -- no/error --> X3["Abort M3b"]
+  H --> B{"dist/build-id.json valid?"}
+  B -- no --> X4["Abort M2: npm run build"]
+  B --> N{"commit = null?"}
+  N -- yes --> X5["Abort M3c: build without Git"]
+  N --> C{"commit = HEAD?"}
+  C -- no --> X6["Abort M1: both commits, npm run build"]
+  C --> D{"Working copy changed<br/>or dirty in the build?"}
+  D -- yes, production --> X7["Abort M4"]
+  D -- yes, preview --> W["Warning M4, continue"]
+  D -- no --> P
+  W --> P{"Production?"}
+  P -- no --> U
+  P -- yes --> Q{"GITHUB_ACTIONS=true?"}
+  Q -- yes --> R{"GITHUB_SHA = HEAD?"}
+  R -- no --> X8["Abort M8"]
+  R -- yes --> U
+  Q -- no --> M{"DEPLOY_MAIN_URL set?"}
+  M -- no --> X9["Abort M5"]
+  M --> L{"git ls-remote --exit-code URL refs/heads/main"}
+  L -- error/empty/no hash --> X10["Abort M6"]
+  L --> E{"Hash = HEAD?"}
+  E -- no --> X11["Abort M7: both commits"]
+  E -- yes --> U["Summary: commit, version, target, comparison"]
+  U --> V["existing procedure: create_project, subdomain,<br/>pages deploy --commit-hash HEAD"]
+```
+
+A failing Git command never counts as passed (US-019); `deploy.sh` stays compatible with bash 3.2 and BSD tools (stage 16). Check chain: stage 29 (self-tests of `deploy.sh` in temporary repositories with a local bare remote, check of the manual), stage 40 (`dist/build-id.json` valid, `sw.js` without `build-id.json`).
 
 ## 8. Cross-cutting concepts
 - **Error handling:** `CatalogLoadError` with a type (`network`, `http`, `timeout`, `format`); the same error view in overview and detail (US-003 AK-9); a React error boundary in the shell shows a general error message with reloading.
@@ -423,10 +487,11 @@ flowchart LR
 | [0006](adr/0006-pruefkette-und-testbrowser.md) | Check chain and test browsers | angenommen |
 | [0007](adr/0007-gestaltung-design-tokens-dunkelmodus.md) | Design, design variables, dark mode | angenommen |
 | [0008](adr/0008-hosting-cloudflare-pages.md) | Hosting on Cloudflare Pages | angenommen |
-| [0009](adr/0009-offline-und-aktualisierung.md) | Offline use and updating | angenommen |
-| [0010](adr/0010-auslieferung-per-github-actions.md) | Delivery to Cloudflare Pages via GitHub Actions and Wrangler | **angenommen** (Approval 1 PO, 2026-12-10; replaces the delivery path from 0008) |
+| [0009](adr/0009-offline-und-aktualisierung.md) | Offline use and updating | angenommen (exclusion list extended by `build-id.json` by 0013) |
+| [0010](adr/0010-auslieferung-per-github-actions.md) | Delivery to Cloudflare Pages via GitHub Actions and Wrangler | **angenommen** (Approval 1 PO, 2026-12-10; replaces the delivery path from 0008; Wrangler options and emergency path replaced by 0013) |
 | [0011](adr/0011-ueberbrueckung-auslieferung-aus-cloud-umgebung.md) | Interim solution: delivery from the cloud working environment via Wrangler (Direct Upload) | angenommen (supplements 0010 as long as GitHub Actions do not run) |
 | [0012](adr/0012-zugangsschutz-cloudflare-access.md) | Access protection via Cloudflare Access (login with a one-time code by email) | **angenommen** (Approval 1 PO, 2026-12-15; replaces “publicly accessible” in 0008) |
+| [0013](adr/0013-auslieferung-build-kennung-und-abgleich-main.md) | Delivery of matching builds only: build ID and comparison with `main` from GitHub | **angenommen** (Approval 1 PO, 2026-12-28; supplements 0010 and 0009; US-023) |
 
 “Release 2” changes (each as a separate section at the end, status accepted with Approval 1 on 2026-12-10): 0001 (service worker), 0002 (runtime check, delivery vs. integrity rules), 0003 (fallback for catalog texts, date, title, French check), 0004 (`system`, page title), 0005 (new ports), 0006 (WebKit and service worker, new stages), 0008 (`/sw.js`, `worker-src`).
 
@@ -456,6 +521,9 @@ flowchart LR
 | (R2) Cloudflare redirect `/index.html` → `/` | keep the shell available as `./` (ADR-0008, change R2) |
 | (Proposal ADR-0010) Git integration of Cloudflare Pages failed – no delivery | Delivery via GitHub Actions and Wrangler with a minimal key that has an expiration date; fallback: delivery by hand by the PO (plan `hosting-actions.md`) |
 | (Proposal ADR-0011) GitHub Actions do not start; interim solution from the cloud session: key usable via the proxy by all processes of the environment; the proxy could replace the upload JWT | separate, minimal, short-lived key; gate log per tree hash; production only after confirmation by the PO; spike S1/S2 before the implementation; fallback R1 (the PO's Mac) or waiting; ends with the first successful Actions delivery |
+| (ADR-0013) `DEPLOY_MAIN_URL` points to a wrong source (e.g. the delayed mirror); the comparison with `main` then confirms an outdated state | manual with a warning at the setup; `deploy.sh` names the address used before the upload (summary Z); manual test by the PO. No restriction to `github.com`, because it would require a test bypass in the script |
+| (ADR-0013) Whoever sets `GITHUB_ACTIONS=true` on the Mac skips the comparison with `main` from GitHub | the build still has to match `HEAD` and `GITHUB_SHA`; the manual does not mention this route; review |
+| (ADR-0013) A real bash 3.2 runs only on the Mac; Linux tests do not reproduce it completely | stage 16 (compatibility), self-tests with a failing `git` (US-023/AK-11), manual test by the PO at the first delivery from the Mac |
 | (R2, ADR-0012) An expired sign-in at the access protection is shown as “Offline”, app and catalog versions stop being updated | US-020: detection of `auth` (redirect, 401/403, HTML), notice with “Anmelden”, navigation network first; manual test H8 |
 | Demo data technically inaccurate or license situation unclear | only publicly accessible information, source per material, notice “Demodaten ohne Gewähr” (Demo data without guarantee) (US-003 AK-7), subject-matter spot check by the PO |
 | French texts close to machine translation | status `beta` in the language registry, subject-matter check by a human pending |
@@ -478,3 +546,4 @@ flowchart LR
 | Catalog version (Katalogstand) | date of the data version (`catalogVersion`) of the displayed catalog; “new version” = different content, not just a different date |
 | Equivalent (Entsprechung) | equivalent designation in another standards system (AISI, UNS, AA); approximation without guarantee, not a statement of equivalence |
 | Integrity rule / delivery rule | data rule that the app and the check chain both check / rule for deliveries only (check chain) |
+| Build ID (Build-Kennung) | `dist/build-id.json` with the commit, version and “changed” (`dirty`) of the build; `deploy.sh` compares it with the checked-out state before the upload (ADR-0013) |

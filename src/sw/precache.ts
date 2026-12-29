@@ -14,8 +14,11 @@ export interface DistFile {
   content: Uint8Array;
 }
 
+// build-id.json differs per commit; precaching it would announce an update without any app change (ADR-0013).
 function isExcluded(path: string): boolean {
-  return path === '_headers' || path === 'sw.js' || path.startsWith('data/');
+  return (
+    path === '_headers' || path === 'sw.js' || path === 'build-id.json' || path.startsWith('data/')
+  );
 }
 
 /**

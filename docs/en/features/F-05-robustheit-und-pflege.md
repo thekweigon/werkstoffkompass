@@ -1,7 +1,7 @@
 ---
 id: F-05
 titel: Robustness and maintenance (rework from release 1)
-stories: [US-014, US-015, US-016, US-017, US-018, US-019, US-021]
+stories: [US-014, US-015, US-016, US-017, US-018, US-019, US-021, US-023]
 ---
 
 # F-05: Robustness and maintenance
@@ -26,5 +26,6 @@ Better orientation with a screen reader and in the app switcher (page title), a 
 5. US-018 Delivery without the GitHub app (GitHub Actions and Wrangler, ADR-0010) – size M, added on 2026-12-10 after the Git integration failed
 6. US-019 Check chain runs on macOS and never reports a false green – size S, added on 2026-12-12 after a finding in the check run on the Mac (PO decision)
 7. US-021 Smoke test behind access protection (service token, ADR-0012) – size S, added on 2026-12-15; requires US-018, token only after the freeze until 2026-12-21
+8. US-023 Secure the delivery from the Mac (build ID, manual) – size M, added on 2026-12-28 after an outdated build had been uploaded; builds on the existing state of US-018
 
 All stories can be delivered independently of each other and implemented in parallel (shared files: text catalogs `common`/`catalog` and locks – for each task only its own namespace).

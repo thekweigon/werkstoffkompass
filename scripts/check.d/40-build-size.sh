@@ -7,6 +7,13 @@ require_node_project
 run_bin vite build --logLevel warn || fail "Build fehlgeschlagen"
 node scripts/check.d/lib/bundle-size.mjs dist "${BUNDLE_LIMIT_BYTES:-500000}" || fail "Größenbudget NFR-05 überschritten"
 [ -f dist/_headers ] || fail "dist/_headers fehlt (public/_headers, ADR-0008)"
+# Build id (ADR-0013, US-023): must exist and be valid. No commit required: the stage also runs without git.
+node --input-type=module -e "
+  import { readFileSync } from 'node:fs';
+  import { parseBuildId } from './scripts/deploy/build-id.mjs';
+  parseBuildId(readFileSync('dist/build-id.json', 'utf8'));
+" || fail "dist/build-id.json fehlt oder ist ungültig (ADR-0013, US-023/AK-10)"
+echo "  build-id.json: gültig"
 meta_csp=$(sed -nE "s/^const CSP = \"(.*)\";$/\1/p" vite.config.ts)
 [ -n "$meta_csp" ] || fail "CSP-Konstante in vite.config.ts nicht gefunden"
 header_csp=$(sed -nE 's/^[[:space:]]+Content-Security-Policy:[[:space:]]*(.*)$/\1/p' dist/_headers)
@@ -29,6 +36,11 @@ if [ -f dist/sw.js ]; then
     0) fail "dist/sw.js enthält import/importScripts – der Service Worker muss eigenständig sein (ADR-0009, G12)" ;;
     1) ;;
     *) fail "grep auf dist/sw.js endete mit Status $sw_import_rc – Prüfung auf import/importScripts nicht durchgeführt" ;;
+  esac
+  # US-023/AK-9: the build id must not be part of the precache list. The worker may name it elsewhere (passthrough).
+  sw_files=$(grep -oE 'files:\[[^]]*\]' dist/sw.js) || fail "dist/sw.js: Precache-Liste nicht gefunden – Prüfung auf build-id.json nicht durchgeführt"
+  case "$sw_files" in
+    *build-id.json*) fail "dist/sw.js hält build-id.json vor – die Build-Kennung darf nicht vorgehalten werden (ADR-0013, US-023/AK-9)" ;;
   esac
   echo "  sw.js: no-cache, worker-src 'self', eigenständig"
 fi

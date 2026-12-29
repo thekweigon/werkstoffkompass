@@ -3,7 +3,7 @@ id: US-000
 titel: <short title>
 feature: F-00
 prioritaet: muss | soll | kann
-status: neu | geprueft | geplant | in-arbeit | fertig | released
+status: neu | geprueft | geplant | in-arbeit | fertig | released | zurueckgestellt
 nfr: [NFR-01]
 ---
 

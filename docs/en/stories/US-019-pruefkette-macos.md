@@ -3,7 +3,7 @@ id: US-019
 titel: Check chain runs on macOS and never reports a false green
 feature: F-05
 prioritaet: muss
-status: in-arbeit
+status: zurueckgestellt
 nfr: [NFR-07, NFR-08]
 ---
 
@@ -35,3 +35,4 @@ Finding from 2026-12-12 (check run on the PO's Mac): Stage 15 (`scripts/check.d/
 - Note to the architect: ADR-0006 names guards G1–G10; in reality, there are G1–G15.
 - **Manual test AK-7 (PO, 2026-12-12):** First Mac run on 4ed5bcb: stage 16 red (the self-test uncovered that the check scripts silently did nothing via the symlink `/var` → `/private/var`; fixed in 3225a8e). Second Mac run on 3225a8e: all stages ran completely, only `50-e2e.sh` red with 21 tests, all from the exception list in the README; unit tests 455/455 green. The test `us-004-header-overflow` (320 px, 120% text) fluctuates on the Mac between de and fr. **AK-7 met.**
 - Reference: ADR-0006 (check chain), ADR-0010/ADR-0011 (delivery, fallback from the Mac), quality goal 1 (only what has been checked is delivered).
+- **Project closure (PO decision, 2026-12-29):** The Material Compass is not developed any further and remains only the companion repository to the book. The story is not implemented any further; status `zurueckgestellt` (deferred).

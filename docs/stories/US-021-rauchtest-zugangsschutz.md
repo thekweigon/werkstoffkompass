@@ -3,7 +3,7 @@ id: US-021
 titel: Rauchtest hinter Zugangsschutz
 feature: F-05
 prioritaet: soll
-status: geprueft
+status: zurueckgestellt
 nfr: [NFR-08]
 ---
 
@@ -31,3 +31,4 @@ Nachweis aller AK: Selbsttest unter `scripts/deploy/` gegen den lokalen Testserv
 - Bis das Token existiert, prüft der PO die Adresse im angemeldeten Browser und vermerkt das im Auslieferungsbericht (ADR-0012).
 - Entscheidung PO (2026-12-15): AK-5 und AK-6 übernommen.
 - INVEST: unabhängig von der App (nur `scripts/deploy/`), klein; Größe S.
+- **Projektabschluss (Entscheidung PO, 2026-12-29):** Der Werkstoffkompass wird nicht weiterentwickelt und bleibt nur Begleit-Repo zum Buch. Die Story wird nicht weiter umgesetzt; Status `zurueckgestellt`.

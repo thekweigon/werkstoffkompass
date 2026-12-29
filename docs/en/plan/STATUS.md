@@ -2,7 +2,7 @@
 
 > English version of [`docs/plan/STATUS.md`](../../plan/STATUS.md). The German file is the source.
 
-As of: 2026-12-28 · **Release 0.3.0 released** (tag `v0.3.0`, English as third language) · **Production: 0.3.0**, delivered from the PO's Mac on 2026-12-28, behind Cloudflare Access (permanently, PO decision); PO manual test of English on the iPhone passed (`docs/releases/handtest-0.3.0.md`) · GitHub Actions stays off, delivery from the PO's Mac via `scripts/deploy/deploy.sh` (`DEPLOY_BRANCH=main`)
+As of: 2026-12-29 · **Project completed** (PO decision: only a companion repo to the book, no further development) · **Release 0.3.1** (closure, not delivered) · Release 0.3.0 (tag `v0.3.0`, English as third language) · **Production: 0.3.0, frozen**, delivered from the PO's Mac on 2026-12-28, behind Cloudflare Access (permanently, PO decision); PO manual test of English on the iPhone passed (`docs/releases/handtest-0.3.0.md`) · GitHub Actions stays off, delivery from the PO's Mac via `scripts/deploy/deploy.sh` (`DEPLOY_BRANCH=main`)
 
 This file is the view for the PO. The source of truth remains the story files in `docs/stories/`, the plans in `docs/plan/` and the check chain (`scripts/check.sh`, `scripts/trace.sh`).
 
@@ -28,13 +28,15 @@ This file is the view for the PO. The source of truth remains the story files in
 - Equivalent designations checked and catalog approved for Release 1 by the PO (2026-12-09).
 - Manual test on the iPhone passed by the PO (2026-12-09, preview version 65c29fe); retest after the review corrections passed (2026-12-09, version ee7d999).
 
-## Next steps after Release 0.3.0
+## Project closure (2026-12-29)
 
-1. Implement US-021 (smoke test behind the access protection, service token) via /deliver.
-2. Create a story for the missing checks on NFR-04 (no third-party hosts, no tracking, no cookies set by the app).
-3. VoiceOver manual test (sections 3 and 15) with the delivered version.
-4. Human review of the French (US-013) and English texts.
-5. US-018/US-019: open AKs, once Actions are used again or `trace.sh` records docs and manual test AKs.
+PO decision: The Material Compass is not developed further and remains only the companion repo to the book. The repository is archived after release 0.3.1 (read-only).
+
+1. Open stories deferred: US-011, US-018, US-019, US-021. US-023 `fertig` (done; manual test AK-7 dropped because nothing is delivered any more).
+2. Closure release 0.3.1: US-023 and the closure note, with English versions; not delivered.
+3. Production stays frozen on 0.3.0 behind the access protection for the time being.
+
+No longer pursued: NFR-04 checks, VoiceOver manual test, human review of French and English.
 
 ## Open decisions and tasks of the PO
 
@@ -81,9 +83,10 @@ Procedure (PO decision, item 5): story by story on the working branch, one previ
 | US-015 | Check the catalog at runtime | released (0.2.0) | 9 | 9 | – |
 | US-016 | Fallback for missing catalog texts | released (0.2.0) | 8 | 8 | – |
 | US-017 | Maintenance items (actions, icon, comment) | released (0.2.0) | 5 | 5 | – |
-| US-018 | Delivery via GitHub Actions and Wrangler (ADR-0010) | workflow, scripts and guards implemented (T1, T2); waiting for working Actions | 17 | 13 | stays `in-arbeit` (in progress): first Actions run (AK-9), docs/fallback (AK-15 to AK-17); not blocking, see decisions |
-| US-019 | Check chain on macOS, never falsely green | implemented, review passed, Mac manual test AK-7 passed (2026-12-12, 3225a8e) | 7 | 5 | stays `in-arbeit`: AK-6/AK-7 (review, Mac manual test passed) not yet recorded in `trace.sh`; not blocking |
-| US-021 | Smoke test behind the access protection | geprüft (checked) (2026-12-15) | 6 | 0 | implementation via /deliver; service token only after the freeze (December 21) |
+| US-018 | Delivery via GitHub Actions and Wrangler (ADR-0010) | zurückgestellt (deferred, project closure 2026-12-29) | 17 | 13 | – |
+| US-019 | Check chain on macOS, never falsely green | zurückgestellt (deferred, project closure 2026-12-29) | 7 | 5 | – |
+| US-021 | Smoke test behind the access protection | zurückgestellt (deferred, project closure 2026-12-29) | 6 | 0 | – |
+| US-023 | Secure delivery from the Mac (ADR-0013) | fertig (done; manual test AK-7 dropped, project closure 2026-12-29) | 13 | 13 | – |
 
 ### F-03 Offline, F-04 Equivalents, French check (steps 2–6)
 
@@ -95,7 +98,7 @@ Procedure (PO decision, item 5): story by story on the working branch, one previ
 | US-008 | Take over a new catalog version and app version | released (0.2.0) | 11 | 11 | – |
 | US-009 | Equivalents in other standards | released (0.2.0) | 12 | 12 | – |
 | US-010 | Filter by standards system | released (0.2.0) | 9 | 9 | – |
-| US-011 | Compare two materials | zurückgestellt (deferred) | 12 | 0 | – |
+| US-011 | Compare two materials | zurückgestellt (deferred, project closure 2026-12-29) | 12 | 0 | – |
 | US-012 | French review list | released (0.2.0; mechanics, review list generated) | 8 | 8 | human review of the French (PO decision) |
 | US-013 | French as checked after approval | released (0.2.0; mechanics, review passed) | 6 | 6 | completion after the human review |
 | US-020 | Detect that sign-in is required (ADR-0012) | released (0.2.0) | 9 | 9 | – |
