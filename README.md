@@ -42,7 +42,7 @@ Dieses Repository ist das **Begleit-Repo** zum Buch „Deine KI Software Fabrik�
 **Hinweise für Leser des Buchs**
 
 - **Kapitel 13:** Die App unter `werkstoffkompass.pages.dev` liegt hinter einer Anmeldung und ist nicht öffentlich. Zum Ausprobieren startest du sie lokal (Node.js 22): `npm ci`, dann `npm run build && npm run preview`, dann die angezeigte Adresse im Browser öffnen.
-- **Kapitel 17:** Release 2 ist fertig und hier enthalten: Nutzung ohne Netz, Entsprechungen und Normvergleich, geprüfte Katalogtexte. Der Stand danach: Englisch als dritte Sprache (0.3.0) und das Abschluss-Release 0.3.1.
+- **Kapitel 17:** Release 2 ist fertig und hier enthalten: Nutzung ohne Netz, Entsprechungen und Normvergleich. Der Stand danach: Englisch als dritte Sprache (0.3.0) und das Abschluss-Release 0.3.1.
 - **Kapitel 11 und Anhang A16:** Die ursprünglichen Commits (z. B. T1 bis T7) sind hier nicht enthalten. Den Ablauf zeigen das Bautagebuch, die Arbeitspläne in `docs/plan/` und die Story-Dateien in `docs/stories/`.
 
 ## Stack

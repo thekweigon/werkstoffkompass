@@ -44,7 +44,7 @@ This repository is the **companion repo** to the book _Your AI Software Factory_
 **Notes for readers of the book**
 
 - **Chapter 13:** The app at `werkstoffkompass.pages.dev` is behind a sign-in and not public. To try it, start it locally (Node.js 22): `npm ci`, then `npm run build && npm run preview`, then open the address shown in the browser.
-- **Chapter 17:** Release 2 is finished and included here: use without a network, equivalents and standards comparison, reviewed catalog texts. The state after that: English as a third language (0.3.0) and the closure release 0.3.1.
+- **Chapter 17:** Release 2 is finished and included here: use without a network, equivalents and standards comparison. The state after that: English as a third language (0.3.0) and the closure release 0.3.1.
 - **Chapter 11 and appendix A16:** The original commits (e.g. T1 to T7) are not included here. The process is shown by the construction diary, the work plans in `docs/plan/` and the story files in `docs/stories/`.
 
 ## Stack
